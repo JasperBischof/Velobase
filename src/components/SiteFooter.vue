@@ -28,4 +28,12 @@ const year = __BUILD_YEAR__;
   gap: 0.5rem 1.5rem;
   justify-content: space-between;
 }
+
+@media (max-width: 36rem) {
+  .inner {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+}
 </style>

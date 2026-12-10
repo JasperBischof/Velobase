@@ -31,7 +31,8 @@ const inAbout = computed(() => route.path.startsWith("/about"));
 }
 
 .inner {
-  padding: 0.75rem clamp(1rem, 3vw, 2rem);
+  height: var(--header-h);
+  padding: 0 clamp(1rem, 3vw, 2rem);
   display: flex;
   align-items: center;
   justify-content: space-between;

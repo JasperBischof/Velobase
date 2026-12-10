@@ -1,4 +1,6 @@
 <script setup lang="ts">
+// Self-hosted handwriting font (bundled from npm, no CDN), latin subset only
+import "@fontsource/caveat/latin-500.css";
 import { useHead } from "@unhead/vue";
 
 useHead({ title: "About | Velobase" });
@@ -34,11 +36,22 @@ useHead({ title: "About | Velobase" });
     </p>
 
     <p>Thank you!</p>
+    <p class="signature" aria-label="Signed, Jasper">Jasper</p>
   </main>
 </template>
 
 <style scoped>
 .prose p {
   max-width: 38rem;
+}
+
+.signature {
+  margin-top: 0.5rem;
+  font-family: "Caveat", cursive;
+  font-weight: 500;
+  font-size: 2.6rem;
+  line-height: 1;
+  transform: rotate(-4deg);
+  transform-origin: left center;
 }
 </style>
