@@ -1,0 +1,558 @@
+# Canyon Endurace – all generations and variants of the series.
+# Allowed ids for standards: src/data/standards.ts
+# Data points and their order: src/data/fields.ts
+
+brand: Canyon
+series: Endurace
+
+sources:
+  canyon_endurace:
+    type: manufacturer
+    label: Canyon – Endurace overview
+    url: https://www.canyon.com/en-de/road-bikes/endurance-bikes/endurace/
+  canyon_cfr_axs:
+    type: manufacturer
+    label: Canyon – Endurace CFR AXS (size M specs)
+    url: https://www.canyon.com/en-de/road-bikes/endurance-bikes/endurace/cfr/endurace-cfr-axs/4435.html
+  canyon_cfslx_7di2:
+    type: manufacturer
+    label: Canyon – Endurace CF SLX 7 Di2 (size M specs)
+    url: https://www.canyon.com/en-de/road-bikes/endurance-bikes/endurace/cf-slx/endurace-cf-slx-7-di2/4430.html
+  canyon_cf_7:
+    type: manufacturer
+    label: Canyon – Endurace CF 7 (size M specs)
+    url: https://www.canyon.com/en-de/road-bikes/endurance-bikes/endurace/cf/endurace-cf-7/4427.html
+  canyon_allroad:
+    type: manufacturer
+    label: Canyon – Endurace AllRoad (size M specs)
+    url: https://www.canyon.com/en-de/road-bikes/endurance-bikes/endurace/allroad/endurace-allroad/4477.html
+
+# Canyon states no model year in the page text; years are taken from the product image
+# file names on canyon.com ("2026_Launch_…", "2027_FULL_…", AllRoad "2025_Launch_…").
+# No page gives fork offset, trail or BB height.
+generations:
+  - name: Endurace CFR
+    category: road
+    variants:
+      - material: carbon
+        years: [2026, 2027]
+        note: >-
+          Frame "Endurace CFR-PRO", 1004 g; fork FK0137 (same as the Aeroad), 401 g. Lower,
+          race-like geometry compared with the other Endurace levels; sizes 2XS–XL only.
+          No internal frame storage.
+        specs:
+          tire_clearance: { value: 35, source: canyon_cfr_axs, note: Frame and fork }
+          front_axle: { value: thru-12x100, source: canyon_cfr_axs }
+          rear_axle: { value: thru-12x142, source: canyon_cfr_axs }
+          rear_offset: unknown
+          brake_mount: unknown
+          rotor_max_front: unknown
+          rotor_max_rear: unknown
+          bottom_bracket: { value: bb86, source: canyon_cfr_axs, note: Listed as PF 86.5 }
+          chainline: unknown
+          front_derailleur_mount: unknown
+          max_chainring: unknown
+          derailleur_hanger: unknown
+          derailleur_hanger_part: unknown
+          steerer: unknown
+          headset_upper: unknown
+          headset_lower: unknown
+          seatpost_shape: unknown
+          seatpost_diameter: unknown
+          seatpost_model: { value: "Canyon SP0093 VCLS Aero, 310 mm", source: canyon_cfr_axs }
+          seatpost_offset: unknown
+          cable_routing: unknown
+          mounts: unknown
+        geometry:
+          source: canyon_cfr_axs
+          sizes:
+            2XS:
+              {
+                stack: 499,
+                reach: 375,
+                top_tube: 515,
+                seat_tube: 432,
+                head_tube: 88,
+                head_angle: 69.5,
+                seat_angle: 72.5,
+                chainstay: 413,
+                bb_drop: 73,
+                wheelbase: 985,
+              }
+            XS:
+              {
+                stack: 523,
+                reach: 381,
+                top_tube: 528,
+                seat_tube: 462,
+                head_tube: 107,
+                head_angle: 71.0,
+                seat_angle: 73.5,
+                chainstay: 413,
+                bb_drop: 73,
+                wheelbase: 986,
+              }
+            S:
+              {
+                stack: 542,
+                reach: 390,
+                top_tube: 550,
+                seat_tube: 492,
+                head_tube: 121,
+                head_angle: 72.8,
+                seat_angle: 73.5,
+                chainstay: 413,
+                bb_drop: 73,
+                wheelbase: 985,
+              }
+            M:
+              {
+                stack: 563,
+                reach: 393,
+                top_tube: 560,
+                seat_tube: 522,
+                head_tube: 142,
+                head_angle: 73.25,
+                seat_angle: 73.5,
+                chainstay: 413,
+                bb_drop: 73,
+                wheelbase: 990,
+              }
+            L:
+              {
+                stack: 583,
+                reach: 401,
+                top_tube: 573,
+                seat_tube: 552,
+                head_tube: 162,
+                head_angle: 73.3,
+                seat_angle: 73.5,
+                chainstay: 413,
+                bb_drop: 73,
+                wheelbase: 1003,
+              }
+            XL:
+              {
+                stack: 609,
+                reach: 419,
+                top_tube: 599,
+                seat_tube: 582,
+                head_tube: 188,
+                head_angle: 73.5,
+                seat_angle: 73.5,
+                chainstay: 415,
+                bb_drop: 73,
+                wheelbase: 1029,
+              }
+
+  - name: Endurace CF SLX
+    category: road
+    variants:
+      - material: carbon
+        years: [2026, 2027]
+        note: >-
+          Fork FK0165, steerer listed as 1 1/4". Internal down tube storage (LOAD).
+          Canyon claims over 10 W faster than the previous generation.
+        specs:
+          tire_clearance:
+            value: 38
+            source: canyon_cfslx_7di2
+            note: Frame and fork; with DEFEND Fast Fenders up to 35 mm
+          front_axle: { value: thru-12x100, source: canyon_cfslx_7di2 }
+          rear_axle: { value: thru-12x142, source: canyon_cfslx_7di2 }
+          rear_offset: unknown
+          brake_mount: unknown
+          rotor_max_front: unknown
+          rotor_max_rear: unknown
+          bottom_bracket: { value: bb86, source: canyon_cfslx_7di2, note: Listed as PF 86 }
+          chainline: unknown
+          front_derailleur_mount: unknown
+          max_chainring: unknown
+          derailleur_hanger: unknown
+          derailleur_hanger_part: unknown
+          steerer: unknown
+          headset_upper: unknown
+          headset_lower: unknown
+          seatpost_shape: unknown
+          seatpost_diameter: unknown
+          seatpost_model: { value: "Canyon SP0093 VCLS Aero, 310 mm", source: canyon_cfslx_7di2 }
+          seatpost_offset: unknown
+          cable_routing: unknown
+          mounts:
+            value: { fender: true }
+            source: canyon_cfslx_7di2
+            note: DEFEND Fast Fenders
+        geometry:
+          # 2XL stack printed as 622 mm (lower than XL) – left out as a likely typo.
+          source: canyon_cfslx_7di2
+          sizes:
+            2XS:
+              {
+                stack: 524,
+                reach: 378,
+                top_tube: 533,
+                seat_tube: 432,
+                head_tube: 103,
+                head_angle: 70.3,
+                seat_angle: 73.5,
+                chainstay: 418,
+                bb_drop: 74,
+                wheelbase: 999,
+                standover: 734,
+              }
+            XS:
+              {
+                stack: 545,
+                reach: 383,
+                top_tube: 544,
+                seat_tube: 462,
+                head_tube: 123,
+                head_angle: 71.0,
+                seat_angle: 73.5,
+                chainstay: 418,
+                bb_drop: 74,
+                wheelbase: 1005,
+                standover: 763,
+              }
+            S:
+              {
+                stack: 565,
+                reach: 386,
+                top_tube: 553,
+                seat_tube: 492,
+                head_tube: 141,
+                head_angle: 71.8,
+                seat_angle: 73.5,
+                chainstay: 418,
+                bb_drop: 74,
+                wheelbase: 1008,
+                standover: 788,
+              }
+            M:
+              {
+                stack: 586,
+                reach: 388,
+                top_tube: 562,
+                seat_tube: 522,
+                head_tube: 161,
+                head_angle: 72.5,
+                seat_angle: 73.5,
+                chainstay: 418,
+                bb_drop: 74,
+                wheelbase: 1009,
+                standover: 815,
+              }
+            L:
+              {
+                stack: 608,
+                reach: 397,
+                top_tube: 577,
+                seat_tube: 552,
+                head_tube: 183,
+                head_angle: 72.5,
+                seat_angle: 73.5,
+                chainstay: 418,
+                bb_drop: 74,
+                wheelbase: 1025,
+                standover: 840,
+              }
+            XL:
+              {
+                stack: 633,
+                reach: 405,
+                top_tube: 593,
+                seat_tube: 582,
+                head_tube: 208,
+                head_angle: 72.8,
+                seat_angle: 73.5,
+                chainstay: 418,
+                bb_drop: 74,
+                wheelbase: 1039,
+                standover: 867,
+              }
+            2XL:
+              {
+                reach: 415,
+                top_tube: 608,
+                seat_tube: 612,
+                head_tube: 229,
+                head_angle: 72.8,
+                seat_angle: 73.5,
+                chainstay: 418,
+                bb_drop: 74,
+                wheelbase: 1054,
+                standover: 891,
+              }
+
+  - name: Endurace CF
+    category: road
+    variants:
+      - material: carbon
+        years: [2026, 2027]
+        note: >-
+          Fork FK0154, steerer listed as 1 1/4". Frame weight given as 1080 g in the component
+          list but 950 g in the page text. No internal frame storage.
+        specs:
+          tire_clearance:
+            value: 38
+            source: canyon_cf_7
+            note: Frame and fork; with DEFEND Fast Fenders up to 35 mm
+          front_axle: { value: thru-12x100, source: canyon_cf_7 }
+          rear_axle: { value: thru-12x142, source: canyon_cf_7 }
+          rear_offset: unknown
+          brake_mount: unknown
+          rotor_max_front: unknown
+          rotor_max_rear: unknown
+          bottom_bracket: { value: bb86, source: canyon_cf_7, note: Listed as PF 86 }
+          chainline: unknown
+          front_derailleur_mount: unknown
+          max_chainring: unknown
+          derailleur_hanger: unknown
+          derailleur_hanger_part: unknown
+          steerer: unknown
+          headset_upper: unknown
+          headset_lower: unknown
+          seatpost_shape: { value: round, source: canyon_cf_7 }
+          seatpost_diameter: { value: 27.2, source: canyon_cf_7 }
+          seatpost_model: { value: "Canyon SP0057 VCLS carbon, 350 mm", source: canyon_cf_7 }
+          seatpost_offset: { value: 20, source: canyon_cf_7 }
+          cable_routing: { value: internal, source: canyon_cf_7, note: Semi-integrated }
+          mounts:
+            value: { fender: true }
+            source: canyon_cf_7
+            note: DEFEND Fast Fenders
+        geometry:
+          source: canyon_cf_7
+          sizes:
+            2XS:
+              {
+                stack: 525,
+                reach: 382,
+                top_tube: 537,
+                seat_tube: 432,
+                head_tube: 104,
+                head_angle: 70.3,
+                seat_angle: 73.5,
+                chainstay: 420,
+                bb_drop: 74,
+                wheelbase: 1006,
+                standover: 734,
+              }
+            XS:
+              {
+                stack: 545,
+                reach: 386,
+                top_tube: 547,
+                seat_tube: 462,
+                head_tube: 123,
+                head_angle: 71.0,
+                seat_angle: 73.5,
+                chainstay: 420,
+                bb_drop: 74,
+                wheelbase: 1010,
+                standover: 763,
+              }
+            S:
+              {
+                stack: 563,
+                reach: 390,
+                top_tube: 557,
+                seat_tube: 492,
+                head_tube: 139,
+                head_angle: 71.8,
+                seat_angle: 73.5,
+                chainstay: 420,
+                bb_drop: 74,
+                wheelbase: 1013,
+                standover: 788,
+              }
+            M:
+              {
+                stack: 584,
+                reach: 392,
+                top_tube: 565,
+                seat_tube: 522,
+                head_tube: 158,
+                head_angle: 72.5,
+                seat_angle: 73.5,
+                chainstay: 420,
+                bb_drop: 74,
+                wheelbase: 1014,
+                standover: 815,
+              }
+            L:
+              {
+                stack: 605,
+                reach: 401,
+                top_tube: 580,
+                seat_tube: 552,
+                head_tube: 180,
+                head_angle: 72.5,
+                seat_angle: 73.5,
+                chainstay: 420,
+                bb_drop: 74,
+                wheelbase: 1030,
+                standover: 840,
+              }
+            XL:
+              {
+                stack: 629,
+                reach: 409,
+                top_tube: 596,
+                seat_tube: 582,
+                head_tube: 204,
+                head_angle: 72.8,
+                seat_angle: 73.5,
+                chainstay: 420,
+                bb_drop: 74,
+                wheelbase: 1043,
+                standover: 867,
+              }
+            2XL:
+              {
+                stack: 649,
+                reach: 427,
+                top_tube: 619,
+                seat_tube: 612,
+                head_tube: 226,
+                head_angle: 72.8,
+                seat_angle: 73.5,
+                chainstay: 420,
+                bb_drop: 74,
+                wheelbase: 1067,
+                standover: 891,
+              }
+
+  - name: Endurace AllRoad
+    frame: Endurace AL Disc
+    category: road
+    variants:
+      - material: aluminium
+        years: [2025, 2026, 2027]
+        note: Aluminium frame 1543 g with carbon fork FK0122 (487 g, 1 1/8" steerer). No internal frame storage.
+        specs:
+          tire_clearance: { value: 40, source: canyon_allroad, note: Frame and fork }
+          front_axle: { value: thru-12x100, source: canyon_allroad }
+          rear_axle: { value: thru-12x142, source: canyon_allroad }
+          rear_offset: unknown
+          brake_mount: unknown
+          rotor_max_front: unknown
+          rotor_max_rear: unknown
+          bottom_bracket: { value: bb86, source: canyon_allroad, note: Listed as PF 86 }
+          chainline: unknown
+          front_derailleur_mount: unknown
+          max_chainring: unknown
+          derailleur_hanger: unknown
+          derailleur_hanger_part: unknown
+          steerer: unknown
+          headset_upper: unknown
+          headset_lower: unknown
+          seatpost_shape: { value: round, source: canyon_allroad }
+          seatpost_diameter: { value: 27.2, source: canyon_allroad }
+          seatpost_model: { value: "Iridium aluminium, 330 mm", source: canyon_allroad }
+          seatpost_offset: unknown
+          cable_routing: unknown
+          mounts:
+            value: { fender: true, rack: true, top_tube_bag: true }
+            source: canyon_allroad
+        geometry:
+          source: canyon_allroad
+          sizes:
+            2XS:
+              {
+                stack: 552,
+                reach: 371,
+                top_tube: 534,
+                seat_tube: 432,
+                head_tube: 130,
+                head_angle: 70.0,
+                seat_angle: 73.5,
+                chainstay: 425,
+                bb_drop: 74,
+                wheelbase: 1019,
+                standover: 727,
+              }
+            XS:
+              {
+                stack: 554,
+                reach: 377,
+                top_tube: 541,
+                seat_tube: 462,
+                head_tube: 133,
+                head_angle: 70.0,
+                seat_angle: 73.5,
+                chainstay: 425,
+                bb_drop: 74,
+                wheelbase: 1026,
+                standover: 756,
+              }
+            S:
+              {
+                stack: 570,
+                reach: 391,
+                top_tube: 560,
+                seat_tube: 492,
+                head_tube: 145,
+                head_angle: 71.0,
+                seat_angle: 73.5,
+                chainstay: 425,
+                bb_drop: 74,
+                wheelbase: 1036,
+                standover: 785,
+              }
+            M:
+              {
+                stack: 594,
+                reach: 397,
+                top_tube: 573,
+                seat_tube: 522,
+                head_tube: 166,
+                head_angle: 72.0,
+                seat_angle: 73.5,
+                chainstay: 425,
+                bb_drop: 74,
+                wheelbase: 1040,
+                standover: 813,
+              }
+            L:
+              {
+                stack: 616,
+                reach: 407,
+                top_tube: 589,
+                seat_tube: 552,
+                head_tube: 189,
+                head_angle: 72.0,
+                seat_angle: 73.5,
+                chainstay: 425,
+                bb_drop: 74,
+                wheelbase: 1057,
+                standover: 842,
+              }
+            XL:
+              {
+                stack: 640,
+                reach: 425,
+                top_tube: 615,
+                seat_tube: 582,
+                head_tube: 215,
+                head_angle: 72.0,
+                seat_angle: 73.5,
+                chainstay: 425,
+                bb_drop: 74,
+                wheelbase: 1083,
+                standover: 870,
+              }
+            2XL:
+              {
+                stack: 660,
+                reach: 438,
+                top_tube: 633,
+                seat_tube: 612,
+                head_tube: 235,
+                head_angle: 72.0,
+                seat_angle: 73.5,
+                chainstay: 425,
+                bb_drop: 74,
+                wheelbase: 1103,
+                standover: 899,
+              }

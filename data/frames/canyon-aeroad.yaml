@@ -1,0 +1,295 @@
+# Canyon Aeroad – all generations and variants of the series.
+# Allowed ids for standards: src/data/standards.ts
+# Data points and their order: src/data/fields.ts
+
+brand: Canyon
+series: Aeroad
+
+sources:
+  canyon_aeroad:
+    type: manufacturer
+    label: Canyon – Aeroad overview
+    url: https://www.canyon.com/en-de/road-bikes/aero-bikes/aeroad/
+  canyon_cfr_axs:
+    type: manufacturer
+    label: Canyon – Aeroad CFR AXS (size M specs)
+    url: https://www.canyon.com/en-de/road-bikes/aero-bikes/aeroad/cfr/aeroad-cfr-axs/4478.html
+  canyon_cfslx_9axs:
+    type: manufacturer
+    label: Canyon – Aeroad CF SLX 9 AXS (size M specs)
+    url: https://www.canyon.com/en-de/road-bikes/aero-bikes/aeroad/cf-slx/aeroad-cf-slx-9-axs/4607.html
+
+# Both levels are the fourth-generation Aeroad. Canyon states no model year in the page text;
+# 2026/2027 are taken from the product image file names on canyon.com.
+generations:
+  - name: Aeroad CFR
+    category: road
+    variants:
+      - material: carbon
+        years: [2026, 2027]
+        note: >-
+          Top frame level: Toray T1100 and T800 fibres with M40X, frame 990 g (size M; overview says 960 g),
+          fork 401 g. Same geometry as the CF SLX except seat tube, standover and top tube in 2XS/XS.
+        specs:
+          tire_clearance: { value: 32, source: canyon_cfr_axs, note: Fork clears 35 mm }
+          front_axle: { value: thru-12x100, source: canyon_cfr_axs }
+          rear_axle: { value: thru-12x142, source: canyon_cfr_axs }
+          rear_offset: unknown
+          brake_mount: unknown
+          rotor_max_front: unknown
+          rotor_max_rear: unknown
+          bottom_bracket: { value: bb86, source: canyon_cfr_axs, note: Listed as PF 86.5 }
+          chainline: unknown
+          front_derailleur_mount:
+            {
+              value: braze-on-removable,
+              source: canyon_cfr_axs,
+              note: Front derailleur hanger removable,
+            }
+          max_chainring: unknown
+          derailleur_hanger: { value: udh, source: canyon_aeroad }
+          derailleur_hanger_part: n/a # UDH
+          steerer: unknown
+          headset_upper: unknown
+          headset_lower: unknown
+          seatpost_shape: { value: aero-proprietary, source: canyon_cfr_axs }
+          seatpost_diameter: n/a
+          seatpost_model: { value: "Canyon SP0105 Aero, 310 mm", source: canyon_cfr_axs }
+          seatpost_offset: { value: 10, source: canyon_cfr_axs }
+          cable_routing: unknown
+          mounts: unknown
+        geometry:
+          source: canyon_cfr_axs
+          sizes:
+            2XS:
+              {
+                stack: 498,
+                reach: 372,
+                top_tube: 512,
+                seat_tube: 432,
+                head_tube: 88,
+                head_angle: 70.0,
+                seat_angle: 73.5,
+                chainstay: 410,
+                bb_drop: 70,
+                wheelbase: 975,
+                standover: 732,
+              }
+            XS:
+              {
+                stack: 520,
+                reach: 378,
+                top_tube: 528,
+                seat_tube: 462,
+                head_tube: 107,
+                head_angle: 71.2,
+                seat_angle: 73.5,
+                chainstay: 410,
+                bb_drop: 70,
+                wheelbase: 979,
+                standover: 758,
+              }
+            S:
+              {
+                stack: 539,
+                reach: 390,
+                top_tube: 549,
+                seat_tube: 492,
+                head_tube: 121,
+                head_angle: 72.8,
+                seat_angle: 73.5,
+                chainstay: 410,
+                bb_drop: 70,
+                wheelbase: 982,
+                standover: 782,
+              }
+            M:
+              {
+                stack: 560,
+                reach: 393,
+                top_tube: 559,
+                seat_tube: 522,
+                head_tube: 142,
+                head_angle: 73.25,
+                seat_angle: 73.5,
+                chainstay: 410,
+                bb_drop: 70,
+                wheelbase: 988,
+                standover: 807,
+              }
+            L:
+              {
+                stack: 580,
+                reach: 401,
+                top_tube: 572,
+                seat_tube: 552,
+                head_tube: 162,
+                head_angle: 73.3,
+                seat_angle: 73.5,
+                chainstay: 413,
+                bb_drop: 70,
+                wheelbase: 1003,
+                standover: 831,
+              }
+            XL:
+              {
+                stack: 606,
+                reach: 419,
+                top_tube: 598,
+                seat_tube: 582,
+                head_tube: 188,
+                head_angle: 73.5,
+                seat_angle: 73.5,
+                chainstay: 415,
+                bb_drop: 70,
+                wheelbase: 1029,
+                standover: 858,
+              }
+            2XL:
+              {
+                stack: 624,
+                reach: 429,
+                top_tube: 613,
+                seat_tube: 612,
+                head_tube: 206,
+                head_angle: 73.8,
+                seat_angle: 73.5,
+                chainstay: 415,
+                bb_drop: 70,
+                wheelbase: 1042,
+                standover: 882,
+              }
+
+  - name: Aeroad CF SLX
+    category: road
+    variants:
+      - material: carbon
+        years: [2026, 2027]
+        note: Frame 1050 g, fork 401 g (size M). Same fork (FK0137) and front geometry as the CFR.
+        specs:
+          tire_clearance: { value: 32, source: canyon_cfslx_9axs, note: Fork listed with 32 mm }
+          front_axle: { value: thru-12x100, source: canyon_cfslx_9axs }
+          rear_axle: { value: thru-12x142, source: canyon_cfslx_9axs }
+          rear_offset: unknown
+          brake_mount: unknown
+          rotor_max_front: unknown
+          rotor_max_rear: unknown
+          bottom_bracket: { value: bb86, source: canyon_cfslx_9axs, note: Listed as PF 86.5 }
+          chainline: unknown
+          front_derailleur_mount: unknown
+          max_chainring: unknown
+          derailleur_hanger: unknown
+          derailleur_hanger_part: unknown
+          steerer: unknown
+          headset_upper: unknown
+          headset_lower: unknown
+          seatpost_shape: unknown
+          seatpost_diameter: unknown
+          seatpost_model:
+            value: "Canyon SP0077 carbon, 301 mm"
+            source: canyon_cfslx_9axs
+            note: 275 mm in size 2XS
+          seatpost_offset: { value: 10, source: canyon_cfslx_9axs }
+          cable_routing: unknown
+          mounts: unknown
+        geometry:
+          source: canyon_cfslx_9axs
+          sizes:
+            2XS:
+              {
+                stack: 498,
+                reach: 372,
+                top_tube: 520,
+                seat_tube: 441,
+                head_tube: 88,
+                head_angle: 70.0,
+                seat_angle: 73.5,
+                chainstay: 410,
+                bb_drop: 70,
+                wheelbase: 975,
+                standover: 720,
+              }
+            XS:
+              {
+                stack: 520,
+                reach: 378,
+                top_tube: 532,
+                seat_tube: 471,
+                head_tube: 107,
+                head_angle: 71.2,
+                seat_angle: 73.5,
+                chainstay: 410,
+                bb_drop: 70,
+                wheelbase: 979,
+                standover: 748,
+              }
+            S:
+              {
+                stack: 539,
+                reach: 390,
+                top_tube: 549,
+                seat_tube: 501,
+                head_tube: 121,
+                head_angle: 72.8,
+                seat_angle: 73.5,
+                chainstay: 410,
+                bb_drop: 70,
+                wheelbase: 982,
+                standover: 775,
+              }
+            M:
+              {
+                stack: 560,
+                reach: 393,
+                top_tube: 559,
+                seat_tube: 531,
+                head_tube: 142,
+                head_angle: 73.25,
+                seat_angle: 73.5,
+                chainstay: 410,
+                bb_drop: 70,
+                wheelbase: 988,
+                standover: 801,
+              }
+            L:
+              {
+                stack: 580,
+                reach: 401,
+                top_tube: 572,
+                seat_tube: 561,
+                head_tube: 162,
+                head_angle: 73.3,
+                seat_angle: 73.5,
+                chainstay: 413,
+                bb_drop: 70,
+                wheelbase: 1003,
+                standover: 828,
+              }
+            XL:
+              {
+                stack: 606,
+                reach: 419,
+                top_tube: 598,
+                seat_tube: 591,
+                head_tube: 188,
+                head_angle: 73.5,
+                seat_angle: 73.5,
+                chainstay: 415,
+                bb_drop: 70,
+                wheelbase: 1029,
+                standover: 851,
+              }
+            2XL:
+              {
+                stack: 624,
+                reach: 429,
+                top_tube: 613,
+                seat_tube: 621,
+                head_tube: 206,
+                head_angle: 73.8,
+                seat_angle: 73.5,
+                chainstay: 415,
+                bb_drop: 70,
+                wheelbase: 1042,
+                standover: 874,
+              }
