@@ -43,8 +43,8 @@ generations:
           chainline: { value: 47.5, source: own }
           front_derailleur_mount: { value: braze-on-removable, source: cdale }
           max_chainring: unknown # placeholder 56/40 – not yet verified
-          derailleur_hanger: unknown # placeholder part no. – not yet verified
-          derailleur_hanger_part: unknown
+          derailleur_hanger: { value: proprietary, source: own }
+          derailleur_hanger_part: { value: "K33071 (Double Lead)", source: own }
           steerer:
             value: tapered-1-1/8-1-1/2
             source: cdale
