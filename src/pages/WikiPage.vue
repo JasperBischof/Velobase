@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { useHead } from "@unhead/vue";
-import { computed, ref } from "vue";
+import { computed, onMounted, ref } from "vue";
 import { normalize } from "../data/search.ts";
-import { standards, type StandardList } from "../data/standards.ts";
+import { standards, type Standard, type StandardList } from "../data/standards.ts";
 
 useHead({ title: "Wiki – bike standards explained | Velobase" });
 
@@ -22,20 +22,27 @@ const listTitles: Record<StandardList, string> = {
 const lists = Object.keys(standards) as StandardList[];
 const total = lists.reduce((n, list) => n + standards[list].length, 0);
 
-// Every word must appear in the standard's label, id or list title
+// Every word must appear in the standard's label, id, description or list title
 const query = ref("");
 const sections = computed(() => {
   const words = normalize(query.value).split(/\s+/).filter(Boolean);
   return lists
     .map((list) => ({
       list,
-      items: standards[list].filter((s) => {
-        const text = normalize(`${s.label} ${s.id} ${listTitles[list]}`);
+      items: (standards[list] as readonly Standard[]).filter((s) => {
+        const text = normalize(`${s.label} ${s.id} ${s.description ?? ""} ${listTitles[list]}`);
         return words.every((w) => text.includes(w));
       }),
     }))
     .filter((section) => section.items.length > 0);
 });
+// A link like /wiki#bottom_bracket-bb86 opens that entry
+const openId = ref("");
+onMounted(() => {
+  openId.value = decodeURIComponent(window.location.hash.slice(1));
+  document.getElementById(openId.value)?.scrollIntoView();
+});
+
 const matches = computed(() => sections.value.reduce((n, s) => n + s.items.length, 0));
 </script>
 
@@ -59,8 +66,19 @@ const matches = computed(() => sections.value.reduce((n, s) => n + s.items.lengt
     <section v-for="{ list, items } in sections" :id="list" :key="list">
       <h2>{{ listTitles[list] }}</h2>
       <ul class="frame-list">
-        <li v-for="s in items" :id="`${list}-${s.id}`" :key="s.id" class="data">
-          {{ s.label }}
+        <li v-for="s in items" :id="`${list}-${s.id}`" :key="s.id">
+          <details :open="openId === `${list}-${s.id}`">
+            <summary class="data">{{ s.label }}</summary>
+            <div class="details">
+              <p v-if="s.description">{{ s.description }}</p>
+              <dl v-if="s.dims?.length" class="dims">
+                <div v-for="[label, value] in s.dims" :key="label">
+                  <dt>{{ label }}</dt>
+                  <dd class="data">{{ value }}</dd>
+                </div>
+              </dl>
+            </div>
+          </details>
         </li>
       </ul>
     </section>
@@ -98,6 +116,50 @@ const matches = computed(() => sections.value.reduce((n, s) => n + s.items.lengt
 .search input:focus {
   outline: none;
   border-color: var(--accent);
+}
+
+summary {
+  cursor: pointer;
+}
+
+summary:hover {
+  color: var(--accent);
+}
+
+.details {
+  padding: 0.5rem 0 0.4rem 1.1rem;
+  font-size: 0.92rem;
+}
+
+.details p {
+  margin: 0 0 0.5rem;
+  max-width: 40rem;
+}
+
+.dims {
+  margin: 0;
+}
+
+.dims div {
+  display: grid;
+  grid-template-columns: 11rem 1fr;
+  gap: 0.75rem;
+  padding: 0.2rem 0;
+}
+
+.dims dt {
+  color: var(--muted);
+}
+
+.dims dd {
+  margin: 0;
+}
+
+@media (max-width: 36rem) {
+  .dims div {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
 }
 
 .count {
