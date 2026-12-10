@@ -5,6 +5,7 @@ import { useRoute } from "vue-router";
 const route = useRoute();
 // "Frames" covers the frame list and every frame page
 const inWiki = computed(() => route.path.startsWith("/wiki"));
+const inAbout = computed(() => route.path.startsWith("/about"));
 </script>
 
 <template>
@@ -12,8 +13,9 @@ const inWiki = computed(() => route.path.startsWith("/wiki"));
     <div class="inner">
       <RouterLink to="/" class="logo">Velobase</RouterLink>
       <nav>
-        <RouterLink to="/" :class="{ active: !inWiki }">Frames</RouterLink>
+        <RouterLink to="/" :class="{ active: !inWiki && !inAbout }">Frames</RouterLink>
         <RouterLink to="/wiki" :class="{ active: inWiki }">Wiki</RouterLink>
+        <RouterLink to="/about" :class="{ active: inAbout }">About</RouterLink>
       </nav>
     </div>
   </header>
@@ -29,9 +31,7 @@ const inWiki = computed(() => route.path.startsWith("/wiki"));
 }
 
 .inner {
-  max-width: 52rem;
-  margin: 0 auto;
-  padding: 0.75rem 1rem;
+  padding: 0.75rem clamp(1rem, 3vw, 2rem);
   display: flex;
   align-items: center;
   justify-content: space-between;

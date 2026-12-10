@@ -34,6 +34,17 @@ body {
   margin: 0;
 }
 
+/* Footer stays at the bottom even on short pages */
+#app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  width: 100%;
+}
+
 main {
   max-width: 52rem;
   margin: 0 auto;

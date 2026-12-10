@@ -9,3 +9,6 @@ declare module "virtual:frames" {
   const frames: Series[];
   export default frames;
 }
+
+/** Year of the build, used for the copyright notice */
+declare const __BUILD_YEAR__: number;
