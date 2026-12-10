@@ -17,18 +17,25 @@ watch(query, (q) => {
 });
 
 const entries = searchEntries(frames);
-const brandCount = new Set(frames.map((s) => s.brand)).size;
 
 // Landing state until the user types (or chooses to browse everything)
 const browsing = ref(false);
 const active = computed(() => browsing.value || query.value.trim() !== "");
 const results = computed(() => filterEntries(entries, query.value));
 
-// Results grouped by series again, keeping the original order
+// Results grouped by brand, then by series (e.g. Canyon → Aeroad, Endurace), keeping the
+// original order (brands and series by file name)
+const brands = [...new Set(frames.map((s) => s.brand))];
 const groups = computed(() =>
-  frames
-    .map((series) => ({ series, items: results.value.filter((r) => r.series === series) }))
-    .filter((g) => g.items.length > 0),
+  brands
+    .map((brand) => ({
+      brand,
+      series: frames
+        .filter((s) => s.brand === brand)
+        .map((series) => ({ series, items: results.value.filter((r) => r.series === series) }))
+        .filter((g) => g.items.length > 0),
+    }))
+    .filter((g) => g.series.length > 0),
 );
 
 // "/" jumps to the search field, like on many developer sites
@@ -76,7 +83,7 @@ onBeforeUnmount(() => window.removeEventListener("keydown", onKey));
             <span class="data unknown">unknown</span> instead of guessed.
           </p>
           <p class="intro muted data">
-            {{ entries.length }} frames · {{ brandCount }} brands ·
+            {{ entries.length }} frames · {{ brands.length }} brands ·
             <button type="button" class="link" @click="browsing = true">browse all</button>
             · press <kbd>/</kbd> to search
           </p>
@@ -93,16 +100,19 @@ onBeforeUnmount(() => window.removeEventListener("keydown", onKey));
           <template v-else>All {{ entries.length }} frames</template>
         </p>
 
-        <section v-for="group in groups" :key="group.series.file">
-          <h2>{{ group.series.brand }} {{ group.series.series }}</h2>
-          <ul class="frame-list">
-            <li v-for="item in group.items" :key="item.variant.path">
-              <RouterLink :to="item.variant.path">
-                {{ item.series.brand }} {{ item.variant.name }}
-                <span class="data muted">{{ item.variant.label }}</span>
-              </RouterLink>
-            </li>
-          </ul>
+        <section v-for="group in groups" :key="group.brand">
+          <h2>{{ group.brand }}</h2>
+          <section v-for="sub in group.series" :key="sub.series.file" class="series">
+            <h3>{{ sub.series.series }}</h3>
+            <ul class="frame-list">
+              <li v-for="item in sub.items" :key="item.variant.path">
+                <RouterLink :to="item.variant.path">
+                  {{ item.variant.name }}
+                  <span class="data muted">{{ item.variant.label }}</span>
+                </RouterLink>
+              </li>
+            </ul>
+          </section>
         </section>
 
         <p v-if="results.length === 0" class="muted">
@@ -201,6 +211,16 @@ kbd {
 
 .link:hover {
   text-decoration: underline;
+}
+
+.series h3 {
+  margin: 1.25rem 0 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.series .frame-list {
+  margin: 0.25rem 0 0;
 }
 
 .count {
