@@ -213,10 +213,21 @@ kbd {
   text-decoration: underline;
 }
 
+/* Brand headers are the prominent level, series headers the small label below */
+.results h2 {
+  font-size: 1.15rem;
+  text-transform: none;
+  letter-spacing: normal;
+  color: var(--fg);
+}
+
 .series h3 {
   margin: 1.25rem 0 0;
-  font-size: 0.95rem;
+  font-size: 0.75rem;
   font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
 }
 
 .series .frame-list {
