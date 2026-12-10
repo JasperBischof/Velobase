@@ -19,12 +19,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      # Vite+ setup: installs Node, the npm version pinned in package.json and dependencies
+      - uses: voidzero-dev/setup-vp@v1.22.1
         with:
-          node-version: 24
-          cache: npm
-      - run: npm ci
-      - run: npm run build
+          node-version: "24"
+          cache: true
+      - run: vp run build
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
