@@ -4,6 +4,8 @@ import { framePaths, framesPlugin } from "./build/frames.ts";
 
 // https://vite.dev/config/
 export default defineConfig({
+  // Served from https://jasperbischof.github.io/Velobase/
+  base: "/Velobase/",
   define: { __BUILD_YEAR__: JSON.stringify(new Date().getFullYear()) },
   staged: {
     "*": "vp check --fix",
