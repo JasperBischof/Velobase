@@ -1,15 +1,14 @@
 <script setup lang="ts">
 import { useHead } from "@unhead/vue";
 import frames from "virtual:frames";
-import { formatYears, materialLabel } from "../data/format.ts";
 
 useHead({ title: "Velobase – frame data for maintenance and upgrades" });
 </script>
 
 <template>
   <main>
-    <h1>Velobase</h1>
-    <p>Frame data for maintenance and upgrades.</p>
+    <h1>Frames</h1>
+    <p class="muted">Frame data for maintenance and upgrades.</p>
 
     <section v-for="series in frames" :key="series.file">
       <h2>{{ series.brand }} {{ series.series }}</h2>
@@ -19,7 +18,7 @@ useHead({ title: "Velobase – frame data for maintenance and upgrades" });
             <RouterLink :to="variant.path">
               {{ series.brand }} {{ generation.name }}
               <span class="data muted">
-                {{ materialLabel[variant.material] }} · {{ formatYears(variant.years) }}
+                {{ variant.label }}
               </span>
             </RouterLink>
           </li>

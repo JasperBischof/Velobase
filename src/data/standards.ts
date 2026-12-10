@@ -11,6 +11,7 @@ const list = <const T extends readonly Standard[]>(items: T) => items;
 export const standards = {
   bottom_bracket: list([
     { id: "bsa-68", label: "BSA 68 mm (threaded)" },
+    { id: "t47", label: "T47 (threaded, shell width not specified)" },
     { id: "t47-68", label: "T47 68 mm (threaded)" },
     { id: "t47-86", label: "T47 85.5 mm internal (threaded)" },
     { id: "bb86", label: "BB86 / PF86 (press-fit)" },
@@ -55,6 +56,7 @@ export const standards = {
     { id: "round", label: "Round" },
     { id: "d-shape", label: "D-shape" },
     { id: "aero-proprietary", label: "Aero, proprietary" },
+    { id: "seat-mast", label: "Seat mast with cap" },
   ]),
   derailleur_hanger: list([
     { id: "udh", label: "UDH (SRAM Universal Derailleur Hanger)" },

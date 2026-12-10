@@ -12,9 +12,17 @@ describe("frame data", () => {
 
   test("builds page paths from brand, generation, material and years", () => {
     const series = parseSeries(sample, "sample.yaml");
+    expect(series.generations[0]!.variants[0]!.label).toBe("Carbon, 2021");
     expect(series.generations[0]!.variants[0]!.path).toBe(
-      "/cannondale/supersix-evo-se/carbon-2021",
+      "/cannondale/supersix-evo-cx-se/carbon-2021",
     );
+  });
+
+  test("leaves years out of path and label when show_years is false", () => {
+    const versioned = sample.replace("category: gravel", "category: gravel\n    show_years: false");
+    const variant = parseSeries(versioned, "sample.yaml").generations[0]!.variants[0]!;
+    expect(variant.path).toBe("/cannondale/supersix-evo-cx-se/carbon");
+    expect(variant.label).toBe("Carbon");
   });
 
   test("rejects values outside the standard lists", () => {

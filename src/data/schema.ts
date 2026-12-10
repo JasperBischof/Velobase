@@ -4,19 +4,20 @@ import { standards } from "./standards.ts";
 
 // Schema for one data file (= one model series). Runs at build time only.
 
+// Leave out an item if the sources don't say; it is then shown as unknown.
 const mountsSchema = z
   .object({
-    bottle_cages: z.number().int().min(0),
-    fender: z.boolean(),
-    rack: z.boolean(),
-    top_tube_bag: z.boolean(),
+    bottle_cages: z.number().int().min(0).optional(),
+    fender: z.boolean().optional(),
+    rack: z.boolean().optional(),
+    top_tube_bag: z.boolean().optional(),
   })
   .strict();
 
 function kindSchema(kind: FieldKind): z.ZodType {
   switch (kind.type) {
     case "mm":
-      return z.number().positive();
+      return z.number().nonnegative();
     case "teeth":
       return z.number().int().positive();
     case "text":
@@ -80,6 +81,8 @@ const generationSchema = z
     name: z.string(),
     frame: z.string().optional(),
     category: z.enum(["road", "gravel"]),
+    // false: the name already identifies the frame (e.g. Tarmac SL7), so years stay out of URL and title
+    show_years: z.boolean().optional(),
     note: z.string().optional(),
     variants: z.array(variantSchema).min(1),
   })

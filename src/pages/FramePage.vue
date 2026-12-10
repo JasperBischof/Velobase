@@ -4,13 +4,7 @@ import { computed } from "vue";
 import { useRoute } from "vue-router";
 import frames from "virtual:frames";
 import { fieldGroups, geometryFields } from "../data/fields.ts";
-import {
-  formatValue,
-  formatYears,
-  materialLabel,
-  sortSizes,
-  sourceTypeLabel,
-} from "../data/format.ts";
+import { formatValue, formatYears, sortSizes, sourceTypeLabel } from "../data/format.ts";
 
 const route = useRoute();
 
@@ -30,7 +24,7 @@ const found = computed(() => {
 const title = computed(() => {
   if (!found.value) return "Frame not found";
   const { series, generation, variant } = found.value;
-  return `${series.brand} ${generation.name} (${materialLabel[variant.material]}, ${formatYears(variant.years)})`;
+  return `${series.brand} ${generation.name} (${variant.label})`;
 });
 
 // Footnote numbers for the sources, in order of first use on the page.
@@ -50,7 +44,11 @@ const usedSources = computed(() => {
 });
 
 const formatGeometry = (value: number | undefined, unit: string) =>
-  value === undefined ? "–" : unit === "°" ? `${value.toFixed(1)}°` : `${value}`;
+  value === undefined
+    ? "–"
+    : unit === "°"
+      ? `${Number.isInteger(value) ? value.toFixed(1) : value}°`
+      : `${value}`;
 
 const sourceNumber = (id: string) => usedSources.value.indexOf(id) + 1;
 
@@ -72,11 +70,14 @@ useHead({
 
 <template>
   <main v-if="found" class="frame">
-    <p class="crumbs"><RouterLink to="/">Velobase</RouterLink> / {{ found.series.brand }}</p>
+    <p class="crumbs"><RouterLink to="/">Frames</RouterLink> / {{ found.series.brand }}</p>
     <h1>{{ title }}</h1>
-    <p v-if="found.generation.frame" class="meta">
-      Frame: <span class="data">{{ found.generation.frame }}</span> ·
-      {{ found.generation.category }}
+    <p class="meta">
+      <template v-if="found.generation.frame">
+        Frame: <span class="data">{{ found.generation.frame }}</span> ·
+      </template>
+      {{ found.generation.category }} · Model years:
+      <span class="data">{{ formatYears(found.variant.years) }}</span>
     </p>
     <p v-if="found.generation.note" class="note">{{ found.generation.note }}</p>
     <p v-if="found.variant.note" class="note">{{ found.variant.note }}</p>

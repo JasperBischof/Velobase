@@ -1,11 +1,12 @@
 // Shape of the frame data as the website receives it (after the build-time
 // check). Kept free of zod so nothing of the schema ends up in the browser.
 
+/** Missing items are unknown. */
 export interface Mounts {
-  bottle_cages: number;
-  fender: boolean;
-  rack: boolean;
-  top_tube_bag: boolean;
+  bottle_cages?: number;
+  fender?: boolean;
+  rack?: boolean;
+  top_tube_bag?: boolean;
 }
 
 export type SpecValue = number | string | Mounts;
@@ -25,6 +26,8 @@ export interface Source {
 export interface Variant {
   slug: string;
   path: string;
+  /** e.g. "Carbon, 2021", or just "Carbon" when the generation hides years */
+  label: string;
   material: "carbon" | "aluminium" | "steel" | "titanium";
   years: number[];
   note?: string;
@@ -40,6 +43,7 @@ export interface Generation {
   name: string;
   frame?: string;
   category: "road" | "gravel";
+  show_years?: boolean;
   note?: string;
   variants: Variant[];
 }

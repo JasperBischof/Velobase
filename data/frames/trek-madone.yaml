@@ -1,0 +1,380 @@
+# Trek Madone – all generations and variants of the series.
+# Allowed ids for standards: src/data/standards.ts
+# Data points and their order: src/data/fields.ts
+
+brand: Trek
+series: Madone
+
+sources:
+  trek_faq_gen8:
+    type: manufacturer
+    label: Trek – Madone Gen 8 FAQ
+    url: https://www.trekbikes.com/us/en_US/FAQ/madone-gen8/
+  bikeradar_gen8:
+    type: third-party
+    label: BikeRadar – Trek kills the Émonda with new all-rounder Madone (2024-06-27)
+    url: https://www.bikeradar.com/news/2025-trek-madone
+  bikeinsights_gen8:
+    type: third-party
+    label: Bike Insights – Madone SLR Gen 8 geometry (2024)
+    url: https://bikeinsights.com/bikes/5afb497d4cb7640014ce45e3-trek-bikes-madone?version=2024&build=slr-gen-8
+  cyclingnews_gen7:
+    type: third-party
+    label: Cyclingnews – The tech that makes the new Trek Madone 20 watts faster
+    url: https://www.cyclingnews.com/features/the-tech-that-makes-the-new-trek-madone-20-watts-faster
+  bikeradar_gen7:
+    type: third-party
+    label: BikeRadar – Trek Madone SLR 7 Gen 7 review (2023-05-28)
+    url: https://www.bikeradar.com/road-bikes/trek-madone-slr-7-gen-7-review
+  bikeinsights_gen7:
+    type: third-party
+    label: Bike Insights – Madone SLR 9 Gen 7 geometry (2023)
+    url: https://bikeinsights.com/bikes/5afb497d4cb7640014ce45e3-trek-bikes-madone?version=2023
+
+generations:
+  - name: Madone Gen 7
+    category: road
+    show_years: false
+    variants:
+      - material: carbon
+        years: [2023, 2024]
+        note: >-
+          SLR frames use OCLV 800 carbon. Electronic groupsets only. H1.5 fit.
+          IsoFlow seat tube cutout instead of IsoSpeed.
+        specs:
+          tire_clearance:
+            value: 28
+            source: cyclingnews_gen7
+            note: Trek's max recommendation, with 6 mm clearance all around
+          front_axle: unknown
+          rear_axle: unknown
+          rear_offset: unknown
+          brake_mount: unknown
+          rotor_max_front: unknown
+          rotor_max_rear: unknown
+          bottom_bracket: { value: t47, source: cyclingnews_gen7 }
+          chainline: unknown
+          front_derailleur_mount:
+            value: braze-on-removable
+            source: cyclingnews_gen7
+            note: Front derailleur mount is removable for 1×
+          max_chainring: unknown
+          derailleur_hanger: unknown
+          derailleur_hanger_part: unknown
+          steerer: unknown
+          headset_upper: unknown
+          headset_lower: unknown
+          seatpost_shape: unknown
+          seatpost_diameter: unknown
+          seatpost_model:
+            value: Trek Madone Gen 7 post, long or short
+            source: cyclingnews_gen7
+            note: Available with 0 or 20 mm offset; flippable clamp
+          seatpost_offset: unknown
+          cable_routing: unknown
+          mounts: unknown
+        geometry:
+          # Bike Insights trail value (not mechanical trail).
+          source: bikeinsights_gen7
+          sizes:
+            "47":
+              {
+                stack: 507,
+                reach: 373,
+                top_tube: 512,
+                seat_tube: 424,
+                head_tube: 100,
+                head_angle: 72.1,
+                seat_angle: 74.6,
+                chainstay: 410,
+                bb_drop: 72,
+                bb_height: 264,
+                wheelbase: 972,
+                front_center: 572.9,
+                fork_offset: 45,
+                trail: 61.2,
+                standover: 692,
+              }
+            "50":
+              {
+                stack: 521,
+                reach: 378,
+                top_tube: 521,
+                seat_tube: 453,
+                head_tube: 111,
+                head_angle: 72.1,
+                seat_angle: 74.6,
+                chainstay: 410,
+                bb_drop: 72,
+                bb_height: 264,
+                wheelbase: 974,
+                front_center: 574.9,
+                fork_offset: 45,
+                trail: 61.2,
+                standover: 711,
+              }
+            "52":
+              {
+                stack: 533,
+                reach: 383,
+                top_tube: 534,
+                seat_tube: 483,
+                head_tube: 121,
+                head_angle: 72.8,
+                seat_angle: 74.2,
+                chainstay: 410,
+                bb_drop: 72,
+                bb_height: 264,
+                wheelbase: 977,
+                front_center: 577.9,
+                fork_offset: 45,
+                trail: 56.9,
+                standover: 732,
+              }
+            "54":
+              {
+                stack: 541,
+                reach: 386,
+                top_tube: 543,
+                seat_tube: 496,
+                head_tube: 131,
+                head_angle: 73.0,
+                seat_angle: 73.7,
+                chainstay: 410,
+                bb_drop: 70,
+                bb_height: 266,
+                wheelbase: 981,
+                front_center: 581.3,
+                fork_offset: 45,
+                trail: 55.7,
+                standover: 744,
+              }
+            "56":
+              {
+                stack: 563,
+                reach: 391,
+                top_tube: 559,
+                seat_tube: 525,
+                head_tube: 151,
+                head_angle: 73.5,
+                seat_angle: 73.3,
+                chainstay: 410,
+                bb_drop: 70,
+                bb_height: 266,
+                wheelbase: 983,
+                front_center: 583.2,
+                fork_offset: 40,
+                trail: 57.8,
+                standover: 768,
+              }
+            "58":
+              {
+                stack: 581,
+                reach: 396,
+                top_tube: 574,
+                seat_tube: 553,
+                head_tube: 171,
+                head_angle: 73.8,
+                seat_angle: 73.0,
+                chainstay: 411,
+                bb_drop: 68,
+                bb_height: 268,
+                wheelbase: 992,
+                front_center: 590.6,
+                fork_offset: 40,
+                trail: 56,
+                standover: 793,
+              }
+            "60":
+              {
+                stack: 601,
+                reach: 399,
+                top_tube: 586,
+                seat_tube: 573,
+                head_tube: 191,
+                head_angle: 73.9,
+                seat_angle: 72.8,
+                chainstay: 411,
+                bb_drop: 68,
+                bb_height: 268,
+                wheelbase: 1001,
+                front_center: 599.5,
+                fork_offset: 40,
+                trail: 55.4,
+                standover: 811,
+              }
+            "62":
+              {
+                stack: 620,
+                reach: 403,
+                top_tube: 598,
+                seat_tube: 593,
+                head_tube: 211,
+                head_angle: 73.9,
+                seat_angle: 72.5,
+                chainstay: 412,
+                bb_drop: 68,
+                bb_height: 268,
+                wheelbase: 1010,
+                front_center: 607.5,
+                fork_offset: 40,
+                trail: 55.4,
+                standover: 829,
+              }
+
+  - name: Madone Gen 8
+    category: road
+    show_years: false
+    note: Replaces both the Madone Gen 7 and the carbon Émonda.
+    variants:
+      - material: carbon
+        years: [2024, 2025]
+        note: >-
+          SLR frames use OCLV 900 carbon and are electronic-only; SL frames use OCLV 500 and also
+          take mechanical groupsets. Geometry from the SLR. "Road Race" fit (formerly H1.5).
+        specs:
+          tire_clearance: { value: 32, source: trek_faq_gen8, note: Width as measured }
+          front_axle: unknown
+          rear_axle: unknown
+          rear_offset: unknown
+          brake_mount: unknown
+          rotor_max_front: { value: 180, source: trek_faq_gen8, note: 160 mm also possible }
+          rotor_max_rear: { value: 160, source: trek_faq_gen8, note: 140 mm also possible }
+          bottom_bracket: { value: t47, source: bikeradar_gen8 }
+          chainline: unknown
+          front_derailleur_mount:
+            value: braze-on-removable
+            source: trek_faq_gen8
+            note: SLR has no exit port for mechanical front derailleur housing
+          max_chainring: unknown
+          derailleur_hanger: { value: udh, source: trek_faq_gen8 }
+          derailleur_hanger_part: n/a # UDH
+          steerer: unknown
+          headset_upper: unknown
+          headset_lower: unknown
+          seatpost_shape:
+            value: seat-mast
+            source: bikeradar_gen8
+            note: Reversible wedge assembly; XL has an extended seat mast
+          seatpost_diameter: n/a
+          seatpost_model: unknown
+          seatpost_offset:
+            {
+              value: 0,
+              source: trek_faq_gen8,
+              note: All sizes ship with the short 0 mm offset post,
+            }
+          cable_routing: unknown
+          mounts: unknown
+        geometry:
+          # Bike Insights trail value (not mechanical trail).
+          source: bikeinsights_gen8
+          sizes:
+            XS:
+              {
+                stack: 507,
+                reach: 370,
+                top_tube: 517,
+                seat_tube: 404,
+                head_tube: 100,
+                head_angle: 71.6,
+                seat_angle: 73.8,
+                chainstay: 410,
+                bb_drop: 72,
+                bb_height: 267,
+                wheelbase: 971,
+                front_center: 571.9,
+                fork_offset: 50,
+                trail: 60.1,
+                standover: 709,
+              }
+            S:
+              {
+                stack: 530,
+                reach: 378,
+                top_tube: 532,
+                seat_tube: 440,
+                head_tube: 121,
+                head_angle: 72.2,
+                seat_angle: 73.8,
+                chainstay: 410,
+                bb_drop: 72,
+                bb_height: 267,
+                wheelbase: 976,
+                front_center: 576.9,
+                fork_offset: 45,
+                trail: 61.6,
+                standover: 740,
+              }
+            M:
+              {
+                stack: 546,
+                reach: 384,
+                top_tube: 545,
+                seat_tube: 476,
+                head_tube: 136,
+                head_angle: 72.9,
+                seat_angle: 73.6,
+                chainstay: 410,
+                bb_drop: 70,
+                bb_height: 269,
+                wheelbase: 981,
+                front_center: 581.3,
+                fork_offset: 45,
+                trail: 57.2,
+                standover: 768,
+              }
+            ML:
+              {
+                stack: 562,
+                reach: 389,
+                top_tube: 557,
+                seat_tube: 512,
+                head_tube: 150,
+                head_angle: 73.5,
+                seat_angle: 73.4,
+                chainstay: 410,
+                bb_drop: 70,
+                bb_height: 269,
+                wheelbase: 980,
+                front_center: 580.3,
+                fork_offset: 40,
+                trail: 58.7,
+                standover: 794,
+              }
+            L:
+              {
+                stack: 582,
+                reach: 394,
+                top_tube: 568,
+                seat_tube: 548,
+                head_tube: 172,
+                head_angle: 73.8,
+                seat_angle: 73.4,
+                chainstay: 411,
+                bb_drop: 68,
+                bb_height: 271,
+                wheelbase: 990,
+                front_center: 588.6,
+                fork_offset: 40,
+                trail: 56.8,
+                standover: 825,
+              }
+            XL:
+              {
+                stack: 610,
+                reach: 402,
+                top_tube: 584,
+                seat_tube: 609,
+                head_tube: 201,
+                head_angle: 73.9,
+                seat_angle: 73.4,
+                chainstay: 412,
+                bb_drop: 68,
+                bb_height: 271,
+                wheelbase: 1007,
+                front_center: 604.5,
+                fork_offset: 40,
+                trail: 56.2,
+                standover: 869,
+              }

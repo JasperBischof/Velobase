@@ -19,8 +19,8 @@ sources:
     label: Measured on own bike (SuperSix EVO SE 2, 2021, size 56)
 
 generations:
-  - name: SuperSix EVO SE
-    frame: SuperSix EVO CX
+  - name: SuperSix EVO CX/SE
+    frame: SuperSix EVO CX/SE
     category: gravel
     note: Uses the SuperSix EVO CX frame, not the road SuperSix EVO frame.
     variants:

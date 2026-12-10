@@ -2,6 +2,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import type { Plugin } from "vite-plus";
 import { parse } from "yaml";
+import { formatYears, materialLabel } from "../src/data/format.ts";
 import { seriesSchema } from "../src/data/schema.ts";
 import type { Series } from "../src/data/types.ts";
 
@@ -43,8 +44,17 @@ export function parseSeries(text: string, file: string): Series {
         ...gen,
         slug,
         variants: gen.variants.map((v) => {
-          const variantSlug = `${v.material}-${yearsSlug(v.years)}`;
-          return { ...v, slug: variantSlug, path: `/${brandSlug}/${slug}/${variantSlug}` };
+          const showYears = gen.show_years !== false;
+          const variantSlug = showYears ? `${v.material}-${yearsSlug(v.years)}` : v.material;
+          const label = showYears
+            ? `${materialLabel[v.material]}, ${formatYears(v.years)}`
+            : materialLabel[v.material];
+          return {
+            ...v,
+            slug: variantSlug,
+            label,
+            path: `/${brandSlug}/${slug}/${variantSlug}`,
+          };
         }),
       };
     }),
