@@ -1,0 +1,54 @@
+// Shape of the frame data as the website receives it (after the build-time
+// check). Kept free of zod so nothing of the schema ends up in the browser.
+
+export interface Mounts {
+  bottle_cages: number;
+  fender: boolean;
+  rack: boolean;
+  top_tube_bag: boolean;
+}
+
+export type SpecValue = number | string | Mounts;
+
+export type SpecEntry =
+  | "unknown"
+  | "n/a"
+  | { value: SpecValue; source: string; note?: string }
+  | { by_size: Record<string, SpecValue>; source: string; note?: string };
+
+export interface Source {
+  type: "manufacturer" | "measured" | "community" | "third-party";
+  label: string;
+  url?: string;
+}
+
+export interface Variant {
+  slug: string;
+  path: string;
+  material: "carbon" | "aluminium" | "steel" | "titanium";
+  years: number[];
+  note?: string;
+  specs: Record<string, SpecEntry>;
+  geometry: {
+    source: string;
+    sizes: Record<string, Record<string, number | undefined>>;
+  };
+}
+
+export interface Generation {
+  slug: string;
+  name: string;
+  frame?: string;
+  category: "road" | "gravel";
+  note?: string;
+  variants: Variant[];
+}
+
+export interface Series {
+  brand: string;
+  brandSlug: string;
+  series: string;
+  file: string;
+  sources: Record<string, Source>;
+  generations: Generation[];
+}
