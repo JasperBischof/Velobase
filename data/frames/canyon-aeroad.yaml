@@ -19,13 +19,14 @@ sources:
     label: Canyon – Aeroad CF SLX 9 AXS (size M specs)
     url: https://www.canyon.com/en-de/road-bikes/aero-bikes/aeroad/cf-slx/aeroad-cf-slx-9-axs/4607.html
 
-# Both levels are the fourth-generation Aeroad. Canyon states no model year in the page text;
+# CFR and CF SLX are frame levels (variants) of the fourth-generation Aeroad. Canyon states no model year in the page text;
 # 2026/2027 are taken from the product image file names on canyon.com.
 generations:
-  - name: Aeroad CFR
+  - name: Aeroad
     category: road
     variants:
-      - material: carbon
+      - level: CFR
+        material: carbon
         years: [2026, 2027]
         note: >-
           Top frame level: Toray T1100 and T800 fibres with M40X, frame 990 g (size M; overview says 960 g),
@@ -160,10 +161,8 @@ generations:
                 standover: 882,
               }
 
-  - name: Aeroad CF SLX
-    category: road
-    variants:
-      - material: carbon
+      - level: CF SLX
+        material: carbon
         years: [2026, 2027]
         note: Frame 1050 g, fork 401 g (size M). Same fork (FK0137) and front geometry as the CFR.
         specs:

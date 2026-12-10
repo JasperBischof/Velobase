@@ -23,8 +23,8 @@ const found = computed(() => {
 
 const title = computed(() => {
   if (!found.value) return "Frame not found";
-  const { series, generation, variant } = found.value;
-  return `${series.brand} ${generation.name} (${variant.label})`;
+  const { series, variant } = found.value;
+  return `${series.brand} ${variant.name} (${variant.label})`;
 });
 
 // Footnote numbers for the sources, in order of first use on the page.
@@ -73,8 +73,8 @@ useHead({
     <p class="crumbs"><RouterLink to="/">Frames</RouterLink> / {{ found.series.brand }}</p>
     <h1>{{ title }}</h1>
     <p class="meta">
-      <template v-if="found.generation.frame">
-        Frame: <span class="data">{{ found.generation.frame }}</span> ·
+      <template v-if="found.variant.frame ?? found.generation.frame">
+        Frame: <span class="data">{{ found.variant.frame ?? found.generation.frame }}</span> ·
       </template>
       {{ found.generation.category }} · Model years:
       <span class="data">{{ formatYears(found.variant.years) }}</span>

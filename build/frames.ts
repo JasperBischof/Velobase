@@ -45,13 +45,20 @@ export function parseSeries(text: string, file: string): Series {
         slug,
         variants: gen.variants.map((v) => {
           const showYears = gen.show_years !== false;
-          const variantSlug = showYears ? `${v.material}-${yearsSlug(v.years)}` : v.material;
+          const variantSlug = [
+            v.level && slugify(v.level),
+            v.material,
+            showYears && yearsSlug(v.years),
+          ]
+            .filter(Boolean)
+            .join("-");
           const label = showYears
             ? `${materialLabel[v.material]}, ${formatYears(v.years)}`
             : materialLabel[v.material];
           return {
             ...v,
             slug: variantSlug,
+            name: v.level ? `${gen.name} ${v.level}` : gen.name,
             label,
             path: `/${brandSlug}/${slug}/${variantSlug}`,
           };

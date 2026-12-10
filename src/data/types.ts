@@ -26,6 +26,10 @@ export interface Source {
 export interface Variant {
   slug: string;
   path: string;
+  /** Generation name plus level, e.g. "Aeroad CFR" */
+  name: string;
+  level?: string;
+  frame?: string;
   /** e.g. "Carbon, 2021", or just "Carbon" when the generation hides years */
   label: string;
   material: "carbon" | "aluminium" | "steel" | "titanium";

@@ -98,7 +98,7 @@ onBeforeUnmount(() => window.removeEventListener("keydown", onKey));
           <ul class="frame-list">
             <li v-for="item in group.items" :key="item.variant.path">
               <RouterLink :to="item.variant.path">
-                {{ item.series.brand }} {{ item.generation.name }}
+                {{ item.series.brand }} {{ item.variant.name }}
                 <span class="data muted">{{ item.variant.label }}</span>
               </RouterLink>
             </li>

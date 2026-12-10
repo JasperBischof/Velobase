@@ -25,6 +25,17 @@ describe("frame data", () => {
     expect(variant.label).toBe("Carbon");
   });
 
+  test("puts the frame level into path and name", () => {
+    const leveled = sample.replace(
+      "      - material: carbon",
+      "      - level: Hi-Mod\n        material: carbon",
+    );
+    const variant = parseSeries(leveled, "sample.yaml").generations[0]!.variants[0]!;
+    expect(variant.path).toBe("/cannondale/supersix-evo-cx-se/hi-mod-carbon-2021");
+    expect(variant.name).toBe("SuperSix EVO CX/SE Hi-Mod");
+    expect(variant.label).toBe("Carbon, 2021");
+  });
+
   test("rejects values outside the standard lists", () => {
     const bad = sample.replace("value: pf30-83", "value: pf31");
     expect(() => parseSeries(bad, "bad.yaml")).toThrow(/bottom_bracket/);

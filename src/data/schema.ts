@@ -63,6 +63,10 @@ const sourceSchema = z
 
 const variantSchema = z
   .object({
+    // Frame level within a generation, e.g. "CFR" / "CF SLX" or "9 Series" (different carbon layup)
+    level: z.string().optional(),
+    // Frame name if it differs from the generation's (e.g. an aluminium frame in a carbon family)
+    frame: z.string().optional(),
     material: z.enum(["carbon", "aluminium", "steel", "titanium"]),
     years: z.array(z.number().int().min(1950).max(2100)).min(1),
     note: z.string().optional(),
@@ -76,6 +80,8 @@ const variantSchema = z
   })
   .strict();
 
+// A generation is one frame design (e.g. Madone Gen 8). Frame levels and materials of the
+// same design are variants, not generations.
 const generationSchema = z
   .object({
     name: z.string(),

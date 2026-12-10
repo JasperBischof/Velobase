@@ -31,10 +31,12 @@ sources:
 # file names on canyon.com ("2026_Launch_…", "2027_FULL_…", AllRoad "2025_Launch_…").
 # No page gives fork offset, trail or BB height.
 generations:
-  - name: Endurace CFR
+  - name: Endurace
     category: road
+    note: CFR, CF SLX and CF are carbon frame levels; the AllRoad is the aluminium Endurace.
     variants:
-      - material: carbon
+      - level: CFR
+        material: carbon
         years: [2026, 2027]
         note: >-
           Frame "Endurace CFR-PRO", 1004 g; fork FK0137 (same as the Aeroad), 401 g. Lower,
@@ -145,10 +147,8 @@ generations:
                 wheelbase: 1029,
               }
 
-  - name: Endurace CF SLX
-    category: road
-    variants:
-      - material: carbon
+      - level: CF SLX
+        material: carbon
         years: [2026, 2027]
         note: >-
           Fork FK0165, steerer listed as 1 1/4". Internal down tube storage (LOAD).
@@ -284,10 +284,8 @@ generations:
                 standover: 891,
               }
 
-  - name: Endurace CF
-    category: road
-    variants:
-      - material: carbon
+      - level: CF
+        material: carbon
         years: [2026, 2027]
         note: >-
           Fork FK0154, steerer listed as 1 1/4". Frame weight given as 1080 g in the component
@@ -423,11 +421,9 @@ generations:
                 standover: 891,
               }
 
-  - name: Endurace AllRoad
-    frame: Endurace AL Disc
-    category: road
-    variants:
-      - material: aluminium
+      - level: AllRoad
+        frame: Endurace AL Disc
+        material: aluminium
         years: [2025, 2026, 2027]
         note: Aluminium frame 1543 g with carbon fork FK0122 (487 g, 1 1/8" steerer). No internal frame storage.
         specs:
