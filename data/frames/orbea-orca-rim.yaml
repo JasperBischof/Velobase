@@ -1,0 +1,127 @@
+# Orbea Orca, rim brake models – every model of the first row of the overview is its own generation,
+# each model-year range is a variant. The disc brake models are in orbea-orca-disc.yaml.
+# No research yet: all values are unknown.
+# Allowed ids for standards: src/data/standards.ts
+# Data points and their order: src/data/fields.ts
+
+brand: Orbea
+series: Orca Rim Brake
+
+sources: {}
+
+generations:
+  - name: Orca OME Rim Brake
+    category: road
+    variants:
+      - material: carbon
+        years: [2016, 2017, 2018, 2019, 2020]
+        specs:
+          tire_clearance: unknown
+          front_axle: unknown
+          rear_axle: unknown
+          rear_offset: unknown
+          brake_mount: unknown
+          rotor_max_front: unknown
+          rotor_max_rear: unknown
+          bottom_bracket: unknown
+          chainline: unknown
+          front_derailleur_mount: unknown
+          max_chainring: unknown
+          derailleur_hanger: unknown
+          derailleur_hanger_part: unknown
+          steerer: unknown
+          headset_upper: unknown
+          headset_lower: unknown
+          seatpost_shape: unknown
+          seatpost_diameter: unknown
+          seatpost_model: unknown
+          seatpost_offset: unknown
+          cable_routing: unknown
+          mounts: unknown
+        geometry: unknown
+
+  - name: Orca OMP Rim Brake
+    category: road
+    variants:
+      - material: carbon
+        years: [2015, 2016, 2017, 2018, 2019]
+        specs:
+          tire_clearance: unknown
+          front_axle: unknown
+          rear_axle: unknown
+          rear_offset: unknown
+          brake_mount: unknown
+          rotor_max_front: unknown
+          rotor_max_rear: unknown
+          bottom_bracket: unknown
+          chainline: unknown
+          front_derailleur_mount: unknown
+          max_chainring: unknown
+          derailleur_hanger: unknown
+          derailleur_hanger_part: unknown
+          steerer: unknown
+          headset_upper: unknown
+          headset_lower: unknown
+          seatpost_shape: unknown
+          seatpost_diameter: unknown
+          seatpost_model: unknown
+          seatpost_offset: unknown
+          cable_routing: unknown
+          mounts: unknown
+        geometry: unknown
+
+  - name: Orca OMR Rim Brake
+    category: road
+    variants:
+      - material: carbon
+        years: [2017, 2018, 2019, 2020]
+        specs:
+          tire_clearance: unknown
+          front_axle: unknown
+          rear_axle: unknown
+          rear_offset: unknown
+          brake_mount: unknown
+          rotor_max_front: unknown
+          rotor_max_rear: unknown
+          bottom_bracket: unknown
+          chainline: unknown
+          front_derailleur_mount: unknown
+          max_chainring: unknown
+          derailleur_hanger: unknown
+          derailleur_hanger_part: unknown
+          steerer: unknown
+          headset_upper: unknown
+          headset_lower: unknown
+          seatpost_shape: unknown
+          seatpost_diameter: unknown
+          seatpost_model: unknown
+          seatpost_offset: unknown
+          cable_routing: unknown
+          mounts: unknown
+        geometry: unknown
+      - material: carbon
+        years: [2015, 2016]
+        specs:
+          tire_clearance: unknown
+          front_axle: unknown
+          rear_axle: unknown
+          rear_offset: unknown
+          brake_mount: unknown
+          rotor_max_front: unknown
+          rotor_max_rear: unknown
+          bottom_bracket: unknown
+          chainline: unknown
+          front_derailleur_mount: unknown
+          max_chainring: unknown
+          derailleur_hanger: unknown
+          derailleur_hanger_part: unknown
+          steerer: unknown
+          headset_upper: unknown
+          headset_lower: unknown
+          seatpost_shape: unknown
+          seatpost_diameter: unknown
+          seatpost_model: unknown
+          seatpost_offset: unknown
+          cable_routing: unknown
+          mounts: unknown
+        geometry: unknown

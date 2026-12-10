@@ -1,0 +1,93 @@
+# Orbea Orca Aero – a separate aero frame, not part of the Orca (orbea-orca.yaml).
+# Model-year ranges as variants, like the Orca models. No research yet: all values are unknown.
+# Allowed ids for standards: src/data/standards.ts
+# Data points and their order: src/data/fields.ts
+
+brand: Orbea
+series: Orca Aero
+
+sources: {}
+
+generations:
+  - name: Orca Aero
+    category: road
+    note: Despite the name, a separate aero frame, not a version of the Orca.
+    variants:
+      - material: carbon
+        years: [2027]
+        specs:
+          tire_clearance: unknown
+          front_axle: unknown
+          rear_axle: unknown
+          rear_offset: unknown
+          brake_mount: unknown
+          rotor_max_front: unknown
+          rotor_max_rear: unknown
+          bottom_bracket: unknown
+          chainline: unknown
+          front_derailleur_mount: unknown
+          max_chainring: unknown
+          derailleur_hanger: unknown
+          derailleur_hanger_part: unknown
+          steerer: unknown
+          headset_upper: unknown
+          headset_lower: unknown
+          seatpost_shape: unknown
+          seatpost_diameter: unknown
+          seatpost_model: unknown
+          seatpost_offset: unknown
+          cable_routing: unknown
+          mounts: unknown
+        geometry: unknown
+      - material: carbon
+        years: [2022, 2023, 2024, 2025, 2026]
+        specs:
+          tire_clearance: unknown
+          front_axle: unknown
+          rear_axle: unknown
+          rear_offset: unknown
+          brake_mount: unknown
+          rotor_max_front: unknown
+          rotor_max_rear: unknown
+          bottom_bracket: unknown
+          chainline: unknown
+          front_derailleur_mount: unknown
+          max_chainring: unknown
+          derailleur_hanger: unknown
+          derailleur_hanger_part: unknown
+          steerer: unknown
+          headset_upper: unknown
+          headset_lower: unknown
+          seatpost_shape: unknown
+          seatpost_diameter: unknown
+          seatpost_model: unknown
+          seatpost_offset: unknown
+          cable_routing: unknown
+          mounts: unknown
+        geometry: unknown
+      - material: carbon
+        years: [2018, 2019, 2020, 2021]
+        specs:
+          tire_clearance: unknown
+          front_axle: unknown
+          rear_axle: unknown
+          rear_offset: unknown
+          brake_mount: unknown
+          rotor_max_front: unknown
+          rotor_max_rear: unknown
+          bottom_bracket: unknown
+          chainline: unknown
+          front_derailleur_mount: unknown
+          max_chainring: unknown
+          derailleur_hanger: unknown
+          derailleur_hanger_part: unknown
+          steerer: unknown
+          headset_upper: unknown
+          headset_lower: unknown
+          seatpost_shape: unknown
+          seatpost_diameter: unknown
+          seatpost_model: unknown
+          seatpost_offset: unknown
+          cable_routing: unknown
+          mounts: unknown
+        geometry: unknown
