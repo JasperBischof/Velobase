@@ -17,6 +17,11 @@ watch(query, (q) => {
 });
 
 const entries = searchEntries(frames);
+const brandCount = new Set(frames.map((s) => s.brand)).size;
+
+// Landing state until the user types (or chooses to browse everything)
+const browsing = ref(false);
+const active = computed(() => browsing.value || query.value.trim() !== "");
 const results = computed(() => filterEntries(entries, query.value));
 
 // Results grouped by series again, keeping the original order
@@ -34,66 +39,188 @@ const onKey = (e: KeyboardEvent) => {
     input.value?.focus();
   }
 };
-onMounted(() => window.addEventListener("keydown", onKey));
+onMounted(() => {
+  window.addEventListener("keydown", onKey);
+  input.value?.focus();
+});
 onBeforeUnmount(() => window.removeEventListener("keydown", onKey));
 </script>
 
 <template>
-  <main>
-    <div class="search">
-      <input
-        ref="input"
-        v-model="query"
-        type="search"
-        placeholder="Search frames – brand, model, year …"
-        aria-label="Search frames"
-        autocomplete="off"
-        spellcheck="false"
-      />
+  <main :class="['home', { active }]">
+    <div class="hero">
+      <div class="collapse" :inert="active">
+        <div>
+          <h1>Frame specs for maintenance and upgrades.</h1>
+          <p class="lead muted">Road and gravel frames, every value with its source.</p>
+        </div>
+      </div>
+
+      <div class="search">
+        <input
+          ref="input"
+          v-model="query"
+          type="search"
+          placeholder="Search frames – brand, model, year …"
+          aria-label="Search frames"
+          autocomplete="off"
+          spellcheck="false"
+        />
+      </div>
+
+      <div class="collapse" :inert="active">
+        <div>
+          <p class="intro muted">
+            Look up bottom bracket, axles, brake mount, headset, seatpost and geometry before you
+            order parts. Values we couldn't find online or measure ourselves are marked
+            <span class="data unknown">unknown</span> instead of guessed.
+          </p>
+          <p class="intro muted data">
+            {{ entries.length }} frames · {{ brandCount }} brands ·
+            <button type="button" class="link" @click="browsing = true">browse all</button>
+            · press <kbd>/</kbd> to search
+          </p>
+        </div>
+      </div>
     </div>
 
-    <h1>Frames</h1>
-    <p class="muted">
-      Frame data for maintenance and upgrades.
-      <span v-if="query.trim()" class="data">{{ results.length }} of {{ entries.length }}</span>
-    </p>
+    <Transition name="fade">
+      <div v-if="active" class="results">
+        <p class="muted data count">
+          <template v-if="query.trim()"
+            >{{ results.length }} of {{ entries.length }} frames</template
+          >
+          <template v-else>All {{ entries.length }} frames</template>
+        </p>
 
-    <section v-for="group in groups" :key="group.series.file">
-      <h2>{{ group.series.brand }} {{ group.series.series }}</h2>
-      <ul class="frame-list">
-        <li v-for="item in group.items" :key="item.variant.path">
-          <RouterLink :to="item.variant.path">
-            {{ item.series.brand }} {{ item.generation.name }}
-            <span class="data muted">{{ item.variant.label }}</span>
-          </RouterLink>
-        </li>
-      </ul>
-    </section>
+        <section v-for="group in groups" :key="group.series.file">
+          <h2>{{ group.series.brand }} {{ group.series.series }}</h2>
+          <ul class="frame-list">
+            <li v-for="item in group.items" :key="item.variant.path">
+              <RouterLink :to="item.variant.path">
+                {{ item.series.brand }} {{ item.generation.name }}
+                <span class="data muted">{{ item.variant.label }}</span>
+              </RouterLink>
+            </li>
+          </ul>
+        </section>
 
-    <p v-if="results.length === 0" class="muted">
-      No frame matches “{{ query }}”. Missing a frame? A request form is coming soon.
-    </p>
+        <p v-if="results.length === 0" class="muted">
+          No frame matches “{{ query }}”. Missing a frame? A request form is coming soon.
+        </p>
+      </div>
+    </Transition>
   </main>
 </template>
 
 <style scoped>
-.search {
-  margin-bottom: 1.5rem;
+/* Landing: search sits in the middle of the screen. Once active it slides
+   to the top and the headline/intro collapse away. */
+.hero {
+  padding-top: calc(50vh - 15rem);
+  text-align: center;
+  transition: padding-top 0.35s ease;
+}
+
+.active .hero {
+  padding-top: 0;
+}
+
+.collapse {
+  display: grid;
+  grid-template-rows: 1fr;
+  opacity: 1;
+  transition:
+    grid-template-rows 0.35s ease,
+    opacity 0.25s ease;
+}
+
+.collapse > div {
+  overflow: hidden;
+}
+
+.active .collapse {
+  grid-template-rows: 0fr;
+  opacity: 0;
+}
+
+h1 {
+  font-size: clamp(1.8rem, 5vw, 2.8rem);
+  letter-spacing: -0.02em;
+  margin: 0 0 0.5rem;
+}
+
+.lead {
+  margin: 0 0 2rem;
+  font-size: 1.1rem;
 }
 
 .search input {
   width: 100%;
-  padding: 0.7rem 0.9rem;
+  padding: 0.9rem 1.1rem;
   font-family: var(--mono);
-  font-size: 1rem;
+  font-size: 1.05rem;
   color: var(--fg);
-  background: transparent;
+  background: color-mix(in srgb, var(--fg) 3%, transparent);
   border: 1px solid var(--line);
-  border-radius: 6px;
+  border-radius: 8px;
+  transition: border-color 0.15s ease;
 }
 
 .search input:focus {
   outline: none;
   border-color: var(--accent);
+}
+
+.intro {
+  max-width: 36rem;
+  margin: 1.25rem auto 0;
+  font-size: 0.95rem;
+}
+
+.intro.data {
+  margin-top: 0.75rem;
+  font-size: 0.8rem;
+}
+
+kbd {
+  padding: 0 0.35rem;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  font-family: var(--mono);
+}
+
+.link {
+  padding: 0;
+  font: inherit;
+  color: var(--accent);
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+
+.count {
+  margin: 0.75rem 0 0;
+  font-size: 0.8rem;
+}
+
+.fade-enter-active {
+  transition: opacity 0.3s ease 0.1s;
+}
+
+.fade-enter-from {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero,
+  .collapse,
+  .fade-enter-active {
+    transition: none;
+  }
 }
 </style>
