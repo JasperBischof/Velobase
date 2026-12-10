@@ -36,10 +36,12 @@ export interface Variant {
   years: number[];
   note?: string;
   specs: Record<string, SpecEntry>;
-  geometry: {
-    source: string;
-    sizes: Record<string, Record<string, number | undefined>>;
-  };
+  geometry:
+    | "unknown"
+    | {
+        source: string;
+        sizes: Record<string, Record<string, number | undefined>>;
+      };
 }
 
 export interface Generation {

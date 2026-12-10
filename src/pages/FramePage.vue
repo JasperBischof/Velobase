@@ -39,7 +39,7 @@ const usedSources = computed(() => {
       if (typeof entry === "object") add(entry.source);
     }
   }
-  add(variant.geometry.source);
+  if (variant.geometry !== "unknown") add(variant.geometry.source);
   return ids;
 });
 
@@ -52,9 +52,12 @@ const formatGeometry = (value: number | undefined, unit: string) =>
 
 const sourceNumber = (id: string) => usedSources.value.indexOf(id) + 1;
 
-const sizes = computed(() =>
-  found.value ? sortSizes(Object.keys(found.value.variant.geometry.sizes)) : [],
-);
+const geometry = computed(() => {
+  const g = found.value?.variant.geometry;
+  return g && g !== "unknown" ? g : undefined;
+});
+
+const sizes = computed(() => (geometry.value ? sortSizes(Object.keys(geometry.value.sizes)) : []));
 
 useHead({
   title: () => `${title.value} – frame specs | Velobase`,
@@ -117,11 +120,12 @@ useHead({
     <section>
       <h2>
         Geometry
-        <a class="ref" :href="`#source-${sourceNumber(found.variant.geometry.source)}`"
-          >[{{ sourceNumber(found.variant.geometry.source) }}]</a
+        <a v-if="geometry" class="ref" :href="`#source-${sourceNumber(geometry.source)}`"
+          >[{{ sourceNumber(geometry.source) }}]</a
         >
       </h2>
-      <div class="table-scroll">
+      <p v-if="!geometry"><span class="data unknown">unknown</span></p>
+      <div v-else class="table-scroll">
         <table class="geometry">
           <thead>
             <tr>
@@ -133,18 +137,18 @@ useHead({
             <tr v-for="g in geometryFields" :key="g.key">
               <th>{{ g.label }}</th>
               <td v-for="size in sizes" :key="size" class="data">
-                {{ formatGeometry(found.variant.geometry.sizes[size]?.[g.key], g.unit) }}
+                {{ formatGeometry(geometry.sizes[size]?.[g.key], g.unit) }}
               </td>
             </tr>
           </tbody>
         </table>
       </div>
-      <p class="muted">Lengths in mm.</p>
+      <p v-if="geometry" class="muted">Lengths in mm.</p>
     </section>
 
     <section>
       <h2>Sources</h2>
-      <ol class="sources">
+      <ol v-if="usedSources.length" class="sources">
         <li v-for="(id, i) in usedSources" :id="`source-${i + 1}`" :key="id">
           <span class="data">{{ sourceTypeLabel[found.series.sources[id]!.type] }}</span> –
           <a

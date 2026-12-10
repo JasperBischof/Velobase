@@ -71,12 +71,16 @@ const variantSchema = z
     years: z.array(z.number().int().min(1950).max(2100)).min(1),
     note: z.string().optional(),
     specs: specsSchema,
-    geometry: z
-      .object({
-        source: z.string(),
-        sizes: z.record(z.string(), geometrySizeSchema),
-      })
-      .strict(),
+    // "unknown" until a geometry table has been found
+    geometry: z.union([
+      z.literal("unknown"),
+      z
+        .object({
+          source: z.string(),
+          sizes: z.record(z.string(), geometrySizeSchema),
+        })
+        .strict(),
+    ]),
   })
   .strict();
 
@@ -113,7 +117,9 @@ export const seriesSchema = z
     data.generations.forEach((gen, g) =>
       gen.variants.forEach((variant, v) => {
         const base = ["generations", g, "variants", v];
-        check(variant.geometry.source, [...base, "geometry", "source"]);
+        if (variant.geometry !== "unknown") {
+          check(variant.geometry.source, [...base, "geometry", "source"]);
+        }
         for (const [key, entry] of Object.entries(variant.specs)) {
           if (typeof entry === "object") check(entry.source, [...base, "specs", key, "source"]);
         }
