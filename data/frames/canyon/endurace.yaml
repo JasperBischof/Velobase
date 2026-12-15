@@ -41,6 +41,7 @@ sources:
 
 specs:
   rear_offset: { value: none, source: velobase }
+  brake_mount: { value: flat-mount, source: velobase }
 
 variants:
   - level: CFR

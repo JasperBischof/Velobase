@@ -5,7 +5,7 @@
 #
 # Every Orca model of the first row of the overview is its own frame (generation), each
 # model-year range is a variant. Disc and rim brake models are separate series.
-# No research yet: only axles and rear offset are filled in (common standard, unchecked).
+# No research yet: only axles, rear offset and brake mount are filled in (common standard, unchecked).
 
 brand: Orbea
 series: Orca Disc Brake
@@ -23,6 +23,7 @@ specs:
   front_axle: { value: thru-12x100, source: velobase }
   rear_axle: { value: thru-12x142, source: velobase }
   rear_offset: { value: none, source: velobase }
+  brake_mount: { value: flat-mount, source: velobase }
 
 variants:
   - material: carbon

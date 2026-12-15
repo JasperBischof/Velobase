@@ -33,6 +33,7 @@ specs:
   front_axle: { value: thru-12x100, source: velobase }
   rear_axle: { value: thru-12x142, source: velobase }
   rear_offset: { value: none, source: velobase }
+  brake_mount: { value: flat-mount, source: velobase }
   rotor_max_front: { value: 180, source: trek_faq, note: 160 mm also possible }
   rotor_max_rear: { value: 160, source: trek_faq, note: 140 mm also possible }
   bottom_bracket: { value: t47, source: bikeradar }

@@ -35,6 +35,7 @@ specs:
   front_axle: { value: thru-12x100, source: velobase }
   rear_axle: { value: thru-12x142, source: velobase }
   rear_offset: { value: none, source: velobase }
+  brake_mount: { value: flat-mount, source: velobase }
   bottom_bracket: { value: t47, source: cyclingnews }
   front_derailleur_mount:
     value: braze-on-removable
