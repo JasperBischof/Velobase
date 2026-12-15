@@ -37,7 +37,10 @@ specs:
   rotor_max_front: { value: 180, source: cdale, note: 160 mm fitted stock }
   rotor_max_rear: { value: 160, source: cdale }
   bottom_bracket: { value: pf30-83, source: cdale }
-  chainline: { value: 47.5, source: own }
+  chainline:
+    value: 53.5
+    source: own
+    note: 47.5 mm plus 6 mm, because the Ai offset moves the cassette 6 mm outwards
   front_derailleur_mount: { value: braze-on-removable, source: cdale }
   derailleur_hanger: { value: proprietary, source: own }
   derailleur_hanger_part: { value: K33071 (Double Lead), source: own }
