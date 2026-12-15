@@ -23,6 +23,16 @@ const browsing = ref(false);
 const active = computed(() => browsing.value || query.value.trim() !== "");
 const results = computed(() => filterEntries(entries, query.value));
 
+// Quick search buttons below the search field: common brands. Terms that find nothing yet
+// (brands without data) are hidden and appear on their own once frames are added.
+const quickSearches = ["Specialized", "Scott", "Canyon", "Trek", "Orbea", "Rose"];
+const quickButtons = quickSearches.filter((term) => filterEntries(entries, term).length > 0);
+const isCurrent = (term: string) => query.value.trim().toLowerCase() === term.toLowerCase();
+// Clicking the active button again clears the search
+const toggleQuick = (term: string) => {
+  query.value = isCurrent(term) ? "" : term;
+};
+
 // Results grouped by brand, then by series (e.g. Canyon → Aeroad, Endurace), keeping the
 // original order (brands and series by file name)
 const brands = [...new Set(frames.map((s) => s.brand))];
@@ -73,6 +83,17 @@ onBeforeUnmount(() => window.removeEventListener("keydown", onKey));
           autocomplete="off"
           spellcheck="false"
         />
+        <div v-if="quickButtons.length" class="quick" role="group" aria-label="Quick search">
+          <button
+            v-for="term in quickButtons"
+            :key="term"
+            type="button"
+            :aria-pressed="isCurrent(term)"
+            @click="toggleQuick(term)"
+          >
+            {{ term }}
+          </button>
+        </div>
       </div>
 
       <div class="collapse" :inert="active">
@@ -180,6 +201,41 @@ h1 {
 .search input:focus {
   outline: none;
   border-color: var(--accent);
+}
+
+.quick {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.quick button {
+  padding: 0.3rem 0.75rem;
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  color: var(--muted);
+  background: none;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  cursor: pointer;
+  transition:
+    color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.quick button:hover,
+.quick button:focus-visible {
+  color: var(--fg);
+  border-color: var(--accent);
+  outline: none;
+}
+
+.quick button[aria-pressed="true"] {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
 }
 
 .intro {
