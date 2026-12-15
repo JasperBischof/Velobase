@@ -23,7 +23,7 @@ sources:
     url: https://www.cyclingnews.com/news/new-trek-emonda-2021/
   velobase:
     type: community
-    label: Velobase – disc road standard, not yet checked against a source
+    label: Velobase – common standard, not yet checked against a source
 
 specs:
   tire_clearance:
@@ -33,6 +33,7 @@ specs:
       Official rating; BikeRadar measured about 9 mm per side at the fork with 28 mm tires
   front_axle: { value: thru-12x100, source: velobase }
   rear_axle: { value: thru-12x142, source: velobase }
+  rear_offset: { value: none, source: velobase }
   bottom_bracket: { value: t47, source: bikeradar_emonda, note: Replaces BB90 }
   seatpost_shape:
     value: seat-mast

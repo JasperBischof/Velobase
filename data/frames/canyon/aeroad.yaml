@@ -24,6 +24,12 @@ sources:
     type: manufacturer
     label: Canyon – Aeroad CF SLX 9 AXS (size M specs)
     url: https://www.canyon.com/en-de/road-bikes/aero-bikes/aeroad/cf-slx/aeroad-cf-slx-9-axs/4607.html
+  velobase:
+    type: community
+    label: Velobase – common standard, not yet checked against a source
+
+specs:
+  rear_offset: { value: none, source: velobase }
 
 variants:
   - level: CFR

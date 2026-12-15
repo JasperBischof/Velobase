@@ -24,7 +24,7 @@ sources:
     url: https://bikeinsights.com/bikes/5afb497d4cb7640014ce45e3-trek-bikes-madone?version=2023
   velobase:
     type: community
-    label: Velobase – disc road standard, not yet checked against a source
+    label: Velobase – common standard, not yet checked against a source
 
 # Same for every variant below
 specs:
@@ -34,6 +34,7 @@ specs:
     note: Trek's max recommendation, with 6 mm clearance all around
   front_axle: { value: thru-12x100, source: velobase }
   rear_axle: { value: thru-12x142, source: velobase }
+  rear_offset: { value: none, source: velobase }
   bottom_bracket: { value: t47, source: cyclingnews }
   front_derailleur_mount:
     value: braze-on-removable

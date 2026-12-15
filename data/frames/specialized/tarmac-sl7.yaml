@@ -25,6 +25,9 @@ sources:
     type: third-party
     label: Bike Insights – Tarmac SL7 Frameset geometry (from specialized.com)
     url: https://bikeinsights.com/bike-geometries/5f207b42a38eb600178e63a0-2021-specialized-bicycles-tarmac-sl7-frameset-56
+  velobase:
+    type: community
+    label: Velobase – common standard, not yet checked against a source
 
 specs:
   tire_clearance:
@@ -40,7 +43,10 @@ specs:
     value: thru-12x142
     source: roadcc
     note: Source states 12 mm thru-axles; 142 mm is the road standard
+  rear_offset: { value: none, source: velobase }
   brake_mount: { value: flat-mount, source: roadcc, note: Disc only }
+  rotor_max_front: { value: 160, source: velobase }
+  rotor_max_rear: { value: 160, source: velobase }
   bottom_bracket: { value: bsa-68, source: bikeradar }
   chainline: { value: 45, source: specialized }
   front_derailleur_mount:
