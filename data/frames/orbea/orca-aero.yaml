@@ -4,7 +4,7 @@
 # Data points and their order: src/data/fields.ts
 #
 # A separate aero frame, not part of the Orca. Model-year ranges as variants, like the Orca
-# models. No research yet: all values are unknown.
+# models. No research yet: only the axles are filled in (disc road standard, unchecked).
 
 brand: Orbea
 series: Orca Aero
@@ -12,6 +12,15 @@ name: Orca Aero
 category: road
 note: >-
   Despite the name, a separate aero frame, not a version of the Orca.
+
+sources:
+  velobase:
+    type: community
+    label: Velobase – disc road standard, not yet checked against a source
+
+specs:
+  front_axle: { value: thru-12x100, source: velobase }
+  rear_axle: { value: thru-12x142, source: velobase }
 
 variants:
   - material: carbon

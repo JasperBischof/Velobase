@@ -25,6 +25,9 @@ sources:
     type: third-party
     label: Cyclist – New Trek Domane drops IsoSpeed (2026-08-13)
     url: https://www.cyclist.co.uk/news/trek-domane-2026
+  velobase:
+    type: community
+    label: Velobase – disc road standard, not yet checked against a source
 
 specs:
   tire_clearance:
@@ -32,6 +35,8 @@ specs:
     source: trek_faq_gen5
     note: >-
       Measured with 4 mm clearance to the frame; 35 mm fitted stock
+  front_axle: { value: thru-12x100, source: velobase }
+  rear_axle: { value: thru-12x142, source: velobase }
   rotor_max_front: { value: 180, source: trek_faq_gen5 }
   rotor_max_rear: { value: 160, source: trek_faq_gen5 }
   bottom_bracket: { value: t47, source: trek_faq_gen5 }

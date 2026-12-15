@@ -5,7 +5,7 @@
 #
 # Every Orca model of the first row of the overview is its own frame (generation), each
 # model-year range is a variant. Disc and rim brake models are separate series.
-# No research yet: all values are unknown.
+# No research yet: only the axles are filled in (disc road standard, unchecked).
 
 brand: Orbea
 series: Orca Disc Brake
@@ -14,6 +14,15 @@ category: road
 note: >-
   Same frame design as the Orca OMX Disc Brake in the same years; the OMX uses a better, lighter
   carbon.
+
+sources:
+  velobase:
+    type: community
+    label: Velobase – disc road standard, not yet checked against a source
+
+specs:
+  front_axle: { value: thru-12x100, source: velobase }
+  rear_axle: { value: thru-12x142, source: velobase }
 
 variants:
   - material: carbon

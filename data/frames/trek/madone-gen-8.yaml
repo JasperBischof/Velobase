@@ -23,10 +23,15 @@ sources:
     type: third-party
     label: Bike Insights – Madone SLR Gen 8 geometry (2024)
     url: https://bikeinsights.com/bikes/5afb497d4cb7640014ce45e3-trek-bikes-madone?version=2024&build=slr-gen-8
+  velobase:
+    type: community
+    label: Velobase – disc road standard, not yet checked against a source
 
 # Same for every variant below
 specs:
   tire_clearance: { value: 32, source: trek_faq, note: Width as measured }
+  front_axle: { value: thru-12x100, source: velobase }
+  rear_axle: { value: thru-12x142, source: velobase }
   rotor_max_front: { value: 180, source: trek_faq, note: 160 mm also possible }
   rotor_max_rear: { value: 160, source: trek_faq, note: 140 mm also possible }
   bottom_bracket: { value: t47, source: bikeradar }

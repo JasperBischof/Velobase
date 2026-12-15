@@ -27,8 +27,12 @@ sources:
     type: manufacturer
     label: Focus – Izalco Max 8.9 (specs, geometry and FAQ)
     url: https://www.focus-bikes.com/de_de/izalco-max-8-9
+  velobase:
+    type: community
+    label: Velobase – disc road standard, not yet checked against a source
 
 specs:
+  front_axle: { value: thru-12x100, source: velobase }
   seatpost_diameter: n/a
 
 variants:

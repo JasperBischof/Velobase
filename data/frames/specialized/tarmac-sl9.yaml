@@ -22,9 +22,14 @@ sources:
     type: third-party
     label: GRAN FONDO – S-Works Tarmac SL9 review (geometry table)
     url: https://granfondo-cycling.com/best-road-bike-review/specialized-s-works-tarmac-sl9
+  velobase:
+    type: community
+    label: Velobase – disc road standard, not yet checked against a source
 
 specs:
   tire_clearance: { value: 32, source: cyclingweekly_sl9 }
+  front_axle: { value: thru-12x100, source: velobase }
+  rear_axle: { value: thru-12x142, source: velobase }
   brake_mount: { value: flat-mount, source: gearandgrit_sl9, note: Stated for the rear }
   bottom_bracket:
     value: bsa-68
