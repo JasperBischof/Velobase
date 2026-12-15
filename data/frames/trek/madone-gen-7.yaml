@@ -1,0 +1,50 @@
+# Trek Madone Gen 7
+# Leave out what isn't known yet: it shows as "unknown" on the page.
+# Allowed ids for standards: src/data/standards.ts
+# Data points and their order: src/data/fields.ts
+
+brand: Trek
+series: Madone
+name: Madone Gen 7
+category: road
+show_years: false
+
+sources:
+  cyclingnews:
+    type: third-party
+    label: Cyclingnews – The tech that makes the new Trek Madone 20 watts faster
+    url: https://www.cyclingnews.com/features/the-tech-that-makes-the-new-trek-madone-20-watts-faster
+  bikeradar:
+    type: third-party
+    label: BikeRadar – Trek Madone SLR 7 Gen 7 review (2023-05-28)
+    url: https://www.bikeradar.com/road-bikes/trek-madone-slr-7-gen-7-review
+  bikeinsights:
+    type: third-party
+    label: Bike Insights – Madone SLR 9 Gen 7 geometry (2023)
+    url: https://bikeinsights.com/bikes/5afb497d4cb7640014ce45e3-trek-bikes-madone?version=2023
+
+# Same for every variant below
+specs:
+  tire_clearance:
+    value: 28
+    source: cyclingnews
+    note: Trek's max recommendation, with 6 mm clearance all around
+  bottom_bracket: { value: t47, source: cyclingnews }
+  front_derailleur_mount:
+    value: braze-on-removable
+    source: cyclingnews
+    note: Front derailleur mount is removable for 1×
+  seatpost_model:
+    value: Trek Madone Gen 7 post, long or short
+    source: cyclingnews
+    note: Available with 0 or 20 mm offset; flippable clamp
+
+variants:
+  - material: carbon
+    years: [2023, 2024]
+    note: >-
+      SLR frames use OCLV 800 carbon. Electronic groupsets only. H1.5 fit.
+      IsoFlow seat tube cutout instead of IsoSpeed.
+
+# Table in madone-gen-7.geometry.csv. Bike Insights trail value (not mechanical trail).
+geometry_source: bikeinsights

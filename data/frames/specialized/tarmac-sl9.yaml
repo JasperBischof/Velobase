@@ -1,0 +1,57 @@
+# Specialized Tarmac SL9
+# Leave out what isn't known yet: it shows as "unknown" on the page.
+# Allowed ids for standards: src/data/standards.ts
+# Data points and their order: src/data/fields.ts
+
+brand: Specialized
+series: Tarmac
+name: Tarmac SL9
+category: road
+show_years: false
+
+sources:
+  cyclingweekly_sl9:
+    type: third-party
+    label: Cycling Weekly – S-Works Tarmac SL9 review
+    url: https://www.cyclingweekly.com/products/specialized-s-works-tarmac-sl9-review-a-flawless-precision-tool-designed-for-racing
+  gearandgrit_sl9:
+    type: third-party
+    label: Gear & Grit – Tarmac SL9 analysis
+    url: https://gearandgrit.com/specialized-tarmac-sl9-analysis/
+  granfondo_sl9:
+    type: third-party
+    label: GRAN FONDO – S-Works Tarmac SL9 review (geometry table)
+    url: https://granfondo-cycling.com/best-road-bike-review/specialized-s-works-tarmac-sl9
+
+specs:
+  tire_clearance: { value: 32, source: cyclingweekly_sl9 }
+  brake_mount: { value: flat-mount, source: gearandgrit_sl9, note: Stated for the rear }
+  bottom_bracket:
+    value: bsa-68
+    source: gearandgrit_sl9
+    note: >-
+      Source says BSA threaded; width not stated (road BSA is 68 mm)
+  derailleur_hanger: { value: udh, source: gearandgrit_sl9 }
+  derailleur_hanger_part: n/a # UDH, no frame-specific part
+  seatpost_shape: { value: d-shape, source: granfondo_sl9 }
+  seatpost_model:
+    value: S-Works Rapide Post D-Shape
+    source: granfondo_sl9
+    note: Seatpost is compatible with the SL8 (Gear & Grit)
+  seatpost_offset: { value: 15, source: granfondo_sl9 }
+  cable_routing:
+    value: fully-integrated
+    source: cyclingweekly_sl9
+    note: >-
+      Both brake hoses run on the drive side through an offset steerer
+
+variants:
+  - material: carbon
+    # Model year 2027 is implied by the test sources, not confirmed.
+    years: [2027]
+    note: >-
+      S-Works frame uses FACT 12r carbon (687 g, size 56). Same headset hardware as the SL8.
+      Geometry as SL8 except size 54 (fork offset 44 → 47 mm, head angle −0.5°).
+
+# GRAN FONDO table: no BB height, front center, fork offset, trail or standover.
+geometry_source: granfondo_sl9

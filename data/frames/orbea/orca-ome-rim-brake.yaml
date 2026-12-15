@@ -1,0 +1,17 @@
+# Orbea Orca OME Rim Brake
+# Leave out what isn't known yet: it shows as "unknown" on the page.
+# Allowed ids for standards: src/data/standards.ts
+# Data points and their order: src/data/fields.ts
+#
+# Every Orca model of the first row of the overview is its own frame (generation), each
+# model-year range is a variant. Disc and rim brake models are separate series.
+# No research yet: all values are unknown.
+
+brand: Orbea
+series: Orca Rim Brake
+name: Orca OME Rim Brake
+category: road
+
+variants:
+  - material: carbon
+    years: [2016, 2017, 2018, 2019, 2020]

@@ -1,0 +1,116 @@
+# Canyon Endurace
+# Leave out what isn't known yet: it shows as "unknown" on the page.
+# Allowed ids for standards: src/data/standards.ts
+# Data points and their order: src/data/fields.ts
+#
+# Canyon states no model year in the page text; years are taken from the product image
+# file names on canyon.com ("2026_Launch_…", "2027_FULL_…", AllRoad "2025_Launch_…").
+# No page gives fork offset, trail or BB height.
+
+brand: Canyon
+series: Endurace
+name: Endurace
+category: road
+note: >-
+  CFR, CF SLX and CF are carbon frame levels; the AllRoad is the aluminium Endurace.
+
+sources:
+  canyon_endurace:
+    type: manufacturer
+    label: Canyon – Endurace overview
+    url: https://www.canyon.com/en-de/road-bikes/endurance-bikes/endurace/
+  canyon_cfr_axs:
+    type: manufacturer
+    label: Canyon – Endurace CFR AXS (size M specs)
+    url: https://www.canyon.com/en-de/road-bikes/endurance-bikes/endurace/cfr/endurace-cfr-axs/4435.html
+  canyon_cfslx_7di2:
+    type: manufacturer
+    label: Canyon – Endurace CF SLX 7 Di2 (size M specs)
+    url: https://www.canyon.com/en-de/road-bikes/endurance-bikes/endurace/cf-slx/endurace-cf-slx-7-di2/4430.html
+  canyon_cf_7:
+    type: manufacturer
+    label: Canyon – Endurace CF 7 (size M specs)
+    url: https://www.canyon.com/en-de/road-bikes/endurance-bikes/endurace/cf/endurace-cf-7/4427.html
+  canyon_allroad:
+    type: manufacturer
+    label: Canyon – Endurace AllRoad (size M specs)
+    url: https://www.canyon.com/en-de/road-bikes/endurance-bikes/endurace/allroad/endurace-allroad/4477.html
+
+variants:
+  - level: CFR
+    material: carbon
+    years: [2026, 2027]
+    note: >-
+      Frame "Endurace CFR-PRO", 1004 g; fork FK0137 (same as the Aeroad), 401 g. Lower,
+      race-like geometry compared with the other Endurace levels; sizes 2XS–XL only. No internal
+      frame storage.
+    specs:
+      tire_clearance: { value: 35, source: canyon_cfr_axs, note: Frame and fork }
+      front_axle: { value: thru-12x100, source: canyon_cfr_axs }
+      rear_axle: { value: thru-12x142, source: canyon_cfr_axs }
+      bottom_bracket: { value: bb86, source: canyon_cfr_axs, note: Listed as PF 86.5 }
+      seatpost_model: { value: "Canyon SP0093 VCLS Aero, 310 mm", source: canyon_cfr_axs }
+    geometry_source: canyon_cfr_axs
+    geometry_table: endurace-cfr.geometry.csv
+
+  - level: CF SLX
+    material: carbon
+    years: [2026, 2027]
+    note: >-
+      Fork FK0165, steerer listed as 1 1/4". Internal down tube storage (LOAD). Canyon claims
+      over 10 W faster than the previous generation.
+    specs:
+      tire_clearance:
+        value: 38
+        source: canyon_cfslx_7di2
+        note: Frame and fork; with DEFEND Fast Fenders up to 35 mm
+      front_axle: { value: thru-12x100, source: canyon_cfslx_7di2 }
+      rear_axle: { value: thru-12x142, source: canyon_cfslx_7di2 }
+      bottom_bracket: { value: bb86, source: canyon_cfslx_7di2, note: Listed as PF 86 }
+      seatpost_model: { value: "Canyon SP0093 VCLS Aero, 310 mm", source: canyon_cfslx_7di2 }
+      mounts: { value: { fender: true }, source: canyon_cfslx_7di2, note: DEFEND Fast Fenders }
+    # 2XL stack printed as 622 mm (lower than XL) – left out as a likely typo.
+    geometry_source: canyon_cfslx_7di2
+    geometry_table: endurace-cf-slx.geometry.csv
+
+  - level: CF
+    material: carbon
+    years: [2026, 2027]
+    note: >-
+      Fork FK0154, steerer listed as 1 1/4". Frame weight given as 1080 g in the component list
+      but 950 g in the page text. No internal frame storage.
+    specs:
+      tire_clearance:
+        value: 38
+        source: canyon_cf_7
+        note: Frame and fork; with DEFEND Fast Fenders up to 35 mm
+      front_axle: { value: thru-12x100, source: canyon_cf_7 }
+      rear_axle: { value: thru-12x142, source: canyon_cf_7 }
+      bottom_bracket: { value: bb86, source: canyon_cf_7, note: Listed as PF 86 }
+      seatpost_shape: { value: round, source: canyon_cf_7 }
+      seatpost_diameter: { value: 27.2, source: canyon_cf_7 }
+      seatpost_model: { value: "Canyon SP0057 VCLS carbon, 350 mm", source: canyon_cf_7 }
+      seatpost_offset: { value: 20, source: canyon_cf_7 }
+      cable_routing: { value: internal, source: canyon_cf_7, note: Semi-integrated }
+      mounts: { value: { fender: true }, source: canyon_cf_7, note: DEFEND Fast Fenders }
+    geometry_source: canyon_cf_7
+    geometry_table: endurace-cf.geometry.csv
+
+  - level: AllRoad
+    frame: Endurace AL Disc
+    material: aluminium
+    years: [2025, 2026, 2027]
+    note: >-
+      Aluminium frame 1543 g with carbon fork FK0122 (487 g, 1 1/8" steerer). No internal frame
+      storage.
+    specs:
+      tire_clearance: { value: 40, source: canyon_allroad, note: Frame and fork }
+      front_axle: { value: thru-12x100, source: canyon_allroad }
+      rear_axle: { value: thru-12x142, source: canyon_allroad }
+      bottom_bracket: { value: bb86, source: canyon_allroad, note: Listed as PF 86 }
+      seatpost_shape: { value: round, source: canyon_allroad }
+      seatpost_diameter: { value: 27.2, source: canyon_allroad }
+      seatpost_model: { value: "Iridium aluminium, 330 mm", source: canyon_allroad }
+      mounts: { value: { fender: true, rack: true, top_tube_bag: true }, source: canyon_allroad }
+    geometry_source: canyon_allroad
+    geometry_table: endurace-allroad.geometry.csv

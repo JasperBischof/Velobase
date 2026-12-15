@@ -1,0 +1,63 @@
+# Specialized Tarmac SL7
+# Leave out what isn't known yet: it shows as "unknown" on the page.
+# Allowed ids for standards: src/data/standards.ts
+# Data points and their order: src/data/fields.ts
+
+brand: Specialized
+series: Tarmac
+name: Tarmac SL7
+category: road
+show_years: false # SL7 identifies the frame, no model year needed
+
+sources:
+  specialized:
+    type: manufacturer
+    label: Specialized (exact page not recorded yet)
+  bikeradar:
+    type: third-party
+    label: BikeRadar – The all-new Specialized Tarmac SL7 is here (2020-07-28)
+    url: https://www.bikeradar.com/news/2021-specialized-tarmac/
+  roadcc:
+    type: third-party
+    label: road.cc – Specialized launches Tarmac SL7
+    url: https://road.cc/content/tech-news/specialized-launches-tarmac-sl7-68kg-and-super-aero-275971
+  bikeinsights:
+    type: third-party
+    label: Bike Insights – Tarmac SL7 Frameset geometry (from specialized.com)
+    url: https://bikeinsights.com/bike-geometries/5f207b42a38eb600178e63a0-2021-specialized-bicycles-tarmac-sl7-frameset-56
+
+specs:
+  tire_clearance:
+    value: 32
+    source: bikeradar
+    note: >-
+      Official, on rims with 21 mm internal width; 26 mm fitted stock
+  front_axle:
+    value: thru-12x100
+    source: roadcc
+    note: Source states 12 mm thru-axles; 100 mm is the road standard
+  rear_axle:
+    value: thru-12x142
+    source: roadcc
+    note: Source states 12 mm thru-axles; 142 mm is the road standard
+  brake_mount: { value: flat-mount, source: roadcc, note: Disc only }
+  bottom_bracket: { value: bsa-68, source: bikeradar }
+  chainline: { value: 45, source: specialized }
+  front_derailleur_mount:
+    value: braze-on-removable
+    source: bikeradar
+    note: Removable mount, hole can be blanked off for 1×
+  cable_routing:
+    value: fully-integrated
+    source: bikeradar
+    note: Routed under the stem into the headset spacer stack
+
+variants:
+  - material: carbon
+    years: [2021, 2022]
+    note: >-
+      S-Works frames use FACT 12r carbon, Pro and Expert FACT 10r (about 120 g heavier). Same
+      geometry and frame standards.
+
+# Sizes 44 and 49 from the 2022 pages, 52–61 from the 2021 pages on Bike Insights.
+geometry_source: bikeinsights

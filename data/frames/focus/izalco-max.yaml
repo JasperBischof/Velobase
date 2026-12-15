@@ -1,0 +1,117 @@
+# Focus Izalco Max
+# Leave out what isn't known yet: it shows as "unknown" on the page.
+# Allowed ids for standards: src/data/standards.ts
+# Data points and their order: src/data/fields.ts
+#
+# The 8 and 9 series are frame levels (variants) of the same Izalco Max: identical design and
+# geometry, the 8 series is heavier because of a different carbon layup. Both use the same geometry
+# table; specs are listed per series because each cites its own product page.
+# Model year: the product page states none; 2026 is derived from the FAQ ("0 mm setback seatpost
+# standard on XXS–L from model year 2026"), which matches the fitted seatposts.
+
+brand: Focus
+series: Izalco Max
+name: Izalco Max
+category: road
+note: >-
+  Focus: "no difference" between the 8 and 9 series apart from the carbon layup; the forks are
+  identical. Exploded-view PDFs for both series (MY24/MY26) are linked on the product pages but
+  have not been read yet.
+
+sources:
+  focus_99:
+    type: manufacturer
+    label: Focus – Izalco Max 9.9 (specs, geometry and FAQ)
+    url: https://www.focus-bikes.com/de_de/izalco-max-9-9
+  focus_89:
+    type: manufacturer
+    label: Focus – Izalco Max 8.9 (specs, geometry and FAQ)
+    url: https://www.focus-bikes.com/de_de/izalco-max-8-9
+
+specs:
+  seatpost_diameter: n/a
+
+variants:
+  - level: 9 Series
+    frame: MAX technology carbon
+    material: carbon
+    years: [2026]
+    specs:
+      tire_clearance:
+        value: 30
+        source: focus_99
+        note: >-
+          FAQ: 30 mm generally fit, depending on tyre and rim width; 28 mm fitted stock
+      rear_axle: { value: thru-12x142, source: focus_99 }
+      brake_mount: { value: flat-mount, source: focus_99 }
+      rotor_max_front: { value: 160, source: focus_99 }
+      rotor_max_rear:
+        value: 160
+        source: focus_99
+        note: >-
+          Frame listed as 'flat mount 160/140 mm' (140 mm native); 160 mm rear rotors fitted on
+          XL–XXL
+      bottom_bracket: { value: bb86, source: focus_99, note: Shimano Pressfit Road BB86 fitted }
+      max_chainring: { value: 54, source: focus_99, note: Max combination 54/41 }
+      seatpost_shape: { value: d-shape, source: focus_99 }
+      seatpost_model: { value: "FOCUS Aero Carbon, D-shape", source: focus_99 }
+      seatpost_offset:
+        by_size:
+          XXS: 0
+          XS: 0
+          S: 0
+          M: 0
+          L: 0
+          XL: 15
+          XXL: 15
+        source: focus_99
+        note: Before model year 2026, 15 mm was standard in all sizes
+      cable_routing:
+        value: fully-integrated
+        source: focus_99
+        note: Routed through the FOCUS C.I.S. stem
+      mounts: { value: { fender: false, rack: false }, source: focus_99 }
+    geometry_source: focus_99
+
+  - level: 8 Series
+    frame: Carbon technology
+    material: carbon
+    years: [2026]
+    note: >-
+      Same frame design and geometry as the 9 series, heavier due to a different carbon layup.
+    specs:
+      tire_clearance:
+        value: 30
+        source: focus_89
+        note: >-
+          FAQ: 30 mm generally fit, depending on tyre and rim width; 29 mm fitted stock
+      rear_axle: { value: thru-12x142, source: focus_89 }
+      brake_mount: { value: flat-mount, source: focus_89 }
+      rotor_max_front: { value: 160, source: focus_89 }
+      rotor_max_rear:
+        value: 160
+        source: focus_89
+        note: >-
+          Frame listed as 'flat mount 160/140 mm' (140 mm native); 160 mm rear rotors fitted on
+          all sizes
+      bottom_bracket: { value: bb86, source: focus_89, note: SRAM DUB86 (PF41) fitted }
+      max_chainring: { value: 54, source: focus_89, note: Max combination 54/41 }
+      seatpost_shape: { value: d-shape, source: focus_89 }
+      seatpost_model: { value: "FOCUS Aero Carbon, D-shape", source: focus_89 }
+      seatpost_offset:
+        by_size:
+          XXS: 0
+          XS: 0
+          S: 0
+          M: 0
+          L: 0
+          XL: 15
+          XXL: 15
+        source: focus_89
+        note: Before model year 2026, 15 mm was standard in all sizes
+      cable_routing:
+        value: fully-integrated
+        source: focus_89
+        note: Routed through the FOCUS C.I.S. stem
+      mounts: { value: { fender: false, rack: false }, source: focus_89 }
+    geometry_source: focus_89

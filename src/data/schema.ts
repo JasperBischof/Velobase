@@ -1,8 +1,9 @@
 import { z } from "zod";
-import { fields, geometryFields, type FieldKind } from "./fields.ts";
+import { fields, type FieldKind } from "./fields.ts";
 import { standards } from "./standards.ts";
 
-// Schema for one data file (= one model series). Runs at build time only.
+// Schema for one frame file (= one generation, e.g. data/frames/trek/madone-gen-8.yaml).
+// Runs at build time only.
 
 // Leave out an item if the sources don't say; it is then shown as unknown.
 const mountsSchema = z
@@ -45,14 +46,6 @@ function specEntrySchema(kind: FieldKind) {
   ]);
 }
 
-const specsSchema = z
-  .object(Object.fromEntries(fields.map((f) => [f.key, specEntrySchema(f.kind)])))
-  .strict();
-
-const geometrySizeSchema = z
-  .object(Object.fromEntries(geometryFields.map((f) => [f.key, z.number().optional()])))
-  .strict();
-
 const sourceSchema = z
   .object({
     type: z.enum(["manufacturer", "measured", "community", "third-party"]),
@@ -61,70 +54,77 @@ const sourceSchema = z
   })
   .strict();
 
-const variantSchema = z
-  .object({
-    // Frame level within a generation, e.g. "CFR" / "CF SLX" or "9 Series" (different carbon layup)
-    level: z.string().optional(),
-    // Frame name if it differs from the generation's (e.g. an aluminium frame in a carbon family)
-    frame: z.string().optional(),
-    material: z.enum(["carbon", "aluminium", "steel", "titanium"]),
-    years: z.array(z.number().int().min(1950).max(2100)).min(1),
-    note: z.string().optional(),
-    specs: specsSchema,
-    // "unknown" until a geometry table has been found
-    geometry: z.union([
-      z.literal("unknown"),
-      z
-        .object({
-          source: z.string(),
-          sizes: z.record(z.string(), geometrySizeSchema),
-        })
-        .strict(),
-    ]),
-  })
+const variantBase = {
+  // Frame level within a generation, e.g. "CFR" / "CF SLX" or "9 Series" (different carbon layup)
+  level: z.string().optional(),
+  // Frame name if it differs from the generation's (e.g. an aluminium frame in a carbon family)
+  frame: z.string().optional(),
+  material: z.enum(["carbon", "aluminium", "steel", "titanium"]),
+  years: z.array(z.number().int().min(1950).max(2100)).min(1),
+  note: z.string().optional(),
+};
+
+const generationBase = {
+  name: z.string(),
+  frame: z.string().optional(),
+  category: z.enum(["road", "gravel"]),
+  // false: the name already identifies the frame (e.g. Tarmac SL7), so years stay out of URL and title
+  show_years: z.boolean().optional(),
+  note: z.string().optional(),
+};
+
+// Data points that are left out are unknown. Specs at the top apply to every variant;
+// a variant only lists what differs.
+
+const partialSpecsSchema = z
+  .object(Object.fromEntries(fields.map((f) => [f.key, specEntrySchema(f.kind).optional()])))
   .strict();
 
-// A generation is one frame design (e.g. Madone Gen 8). Frame levels and materials of the
-// same design are variants, not generations.
-const generationSchema = z
-  .object({
-    name: z.string(),
-    frame: z.string().optional(),
-    category: z.enum(["road", "gravel"]),
-    // false: the name already identifies the frame (e.g. Tarmac SL7), so years stay out of URL and title
-    show_years: z.boolean().optional(),
-    note: z.string().optional(),
-    variants: z.array(variantSchema).min(1),
-  })
+// Geometry is a CSV table next to the frame file, <name>.geometry.csv by default.
+const geometryRef = {
+  geometry_source: z.string().optional(),
+  // other table file in the same folder, if a variant has its own geometry
+  geometry_table: z
+    .string()
+    .regex(/^[a-z0-9.-]+\.geometry\.csv$/, "must be a file name ending in .geometry.csv")
+    .optional(),
+};
+
+const frameVariantSchema = z
+  .object({ ...variantBase, specs: partialSpecsSchema.optional(), ...geometryRef })
   .strict();
 
-export const seriesSchema = z
+export const frameSchema = z
   .object({
     brand: z.string(),
     series: z.string(),
-    sources: z.record(z.string(), sourceSchema),
-    generations: z.array(generationSchema).min(1),
+    ...generationBase,
+    sources: z.record(z.string(), sourceSchema).default({}),
+    specs: partialSpecsSchema.optional(),
+    variants: z.array(frameVariantSchema).min(1),
+    ...geometryRef,
   })
   .strict()
   .superRefine((data, ctx) => {
-    // every referenced source must be declared at the top
     const known = new Set(Object.keys(data.sources));
     const check = (source: string, path: (string | number)[]) => {
       if (!known.has(source)) {
         ctx.addIssue({ code: "custom", message: `unknown source "${source}"`, path });
       }
     };
-    data.generations.forEach((gen, g) =>
-      gen.variants.forEach((variant, v) => {
-        const base = ["generations", g, "variants", v];
-        if (variant.geometry !== "unknown") {
-          check(variant.geometry.source, [...base, "geometry", "source"]);
+    const checkSpecs = (specs: Record<string, unknown> | undefined, path: (string | number)[]) => {
+      for (const [key, entry] of Object.entries(specs ?? {})) {
+        if (entry && typeof entry === "object" && "source" in entry) {
+          check(entry.source as string, [...path, key, "source"]);
         }
-        for (const [key, entry] of Object.entries(variant.specs)) {
-          if (typeof entry === "object") check(entry.source, [...base, "specs", key, "source"]);
-        }
-      }),
-    );
+      }
+    };
+    checkSpecs(data.specs, ["specs"]);
+    if (data.geometry_source) check(data.geometry_source, ["geometry_source"]);
+    data.variants.forEach((v, i) => {
+      checkSpecs(v.specs, ["variants", i, "specs"]);
+      if (v.geometry_source) check(v.geometry_source, ["variants", i, "geometry_source"]);
+    });
   });
 
-export type SeriesData = z.infer<typeof seriesSchema>;
+export type FrameData = z.infer<typeof frameSchema>;

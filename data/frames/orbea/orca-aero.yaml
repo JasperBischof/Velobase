@@ -1,0 +1,24 @@
+# Orbea Orca Aero
+# Leave out what isn't known yet: it shows as "unknown" on the page.
+# Allowed ids for standards: src/data/standards.ts
+# Data points and their order: src/data/fields.ts
+#
+# A separate aero frame, not part of the Orca. Model-year ranges as variants, like the Orca
+# models. No research yet: all values are unknown.
+
+brand: Orbea
+series: Orca Aero
+name: Orca Aero
+category: road
+note: >-
+  Despite the name, a separate aero frame, not a version of the Orca.
+
+variants:
+  - material: carbon
+    years: [2027]
+
+  - material: carbon
+    years: [2022, 2023, 2024, 2025, 2026]
+
+  - material: carbon
+    years: [2018, 2019, 2020, 2021]

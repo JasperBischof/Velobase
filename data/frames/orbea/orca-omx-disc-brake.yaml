@@ -1,0 +1,22 @@
+# Orbea Orca OMX Disc Brake
+# Leave out what isn't known yet: it shows as "unknown" on the page.
+# Allowed ids for standards: src/data/standards.ts
+# Data points and their order: src/data/fields.ts
+#
+# Every Orca model of the first row of the overview is its own frame (generation), each
+# model-year range is a variant. Disc and rim brake models are separate series.
+# No research yet: all values are unknown.
+
+brand: Orbea
+series: Orca Disc Brake
+name: Orca OMX Disc Brake
+category: road
+note: >-
+  Same frame design as the Orca OMR Disc Brake in the same years, in a better, lighter carbon.
+
+variants:
+  - material: carbon
+    years: [2024, 2025, 2026, 2027]
+
+  - material: carbon
+    years: [2020, 2021, 2022, 2023]

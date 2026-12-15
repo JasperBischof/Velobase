@@ -1,0 +1,70 @@
+# Cannondale SuperSix EVO CX/SE
+# Leave out what isn't known yet: it shows as "unknown" on the page.
+# Allowed ids for standards: src/data/standards.ts
+# Data points and their order: src/data/fields.ts
+
+brand: Cannondale
+series: SuperSix EVO
+name: SuperSix EVO CX/SE
+frame: SuperSix EVO CX/SE
+category: gravel
+note: >-
+  Uses the SuperSix EVO CX frame, not the road SuperSix EVO frame.
+
+sources:
+  cdale:
+    type: manufacturer
+    label: Cannondale – SuperSix EVO SE 2
+    url: https://www.cannondale.com/en/bikes/road/gravel/supersix-evo-se/supersix-evo-se-2
+  cdale_frameset:
+    type: manufacturer
+    label: Cannondale – SuperSix EVO CX/SE Frameset
+    url: https://www.cannondale.com/en/bikes/road/cyclocross/supersix-evo-cx/supersix-evo-cx-se-frameset-c11381u
+  own:
+    type: measured
+    label: Measured on own bike (SuperSix EVO SE 2, 2021, size 56)
+
+specs:
+  # max_chainring: placeholder 56/40 – not yet verified
+  tire_clearance:
+    value: 45
+    source: cdale
+    note: 13 mm per side with 33 mm tires; 40 mm fitted stock
+  front_axle: { value: thru-12x100, source: cdale, note: Speed Release }
+  rear_axle: { value: thru-12x142, source: cdale, note: Speed Release }
+  rear_offset: { value: ai-6mm, source: own }
+  brake_mount: { value: flat-mount, source: cdale }
+  rotor_max_front: { value: 180, source: cdale, note: 160 mm fitted stock }
+  rotor_max_rear: { value: 160, source: cdale }
+  bottom_bracket: { value: pf30-83, source: cdale }
+  chainline: { value: 47.5, source: own }
+  front_derailleur_mount: { value: braze-on-removable, source: cdale }
+  derailleur_hanger: { value: proprietary, source: own }
+  derailleur_hanger_part: { value: K33071 (Double Lead), source: own }
+  steerer:
+    value: tapered-1-1/8-1-1/2
+    source: cdale
+    note: Integrated headset, fork with integrated crown race
+  seatpost_shape: { value: d-shape, source: cdale, note: Integrated aero D-shape seat clamp }
+  seatpost_diameter: n/a
+  seatpost_model: { value: "HollowGram 27 SL KNØT Carbon, 330 mm", source: cdale }
+  seatpost_offset: { by_size: { "51": 15, "54": 15, "56": 15, "58": 15 }, source: cdale }
+  cable_routing:
+    value: internal
+    source: cdale
+    note: Switchplate; fork routed internally
+  mounts:
+    value:
+      bottle_cages: 2
+      fender: false
+      rack: false
+      top_tube_bag: false
+    source: own
+
+variants:
+  - material: carbon
+    # Model year only derived from image file names ("my21"/"cy21") on the Cannondale site.
+    years: [2021]
+    note: Carbon frame and fork.
+
+geometry_source: cdale

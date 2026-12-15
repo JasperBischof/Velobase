@@ -1,0 +1,57 @@
+# Trek Madone Gen 8
+# Leave out what isn't known yet: it shows as "unknown" on the page.
+# Allowed ids for standards: src/data/standards.ts
+# Data points and their order: src/data/fields.ts
+
+brand: Trek
+series: Madone
+name: Madone Gen 8
+category: road
+show_years: false
+note: Replaces both the Madone Gen 7 and the carbon Émonda.
+
+sources:
+  trek_faq:
+    type: manufacturer
+    label: Trek – Madone Gen 8 FAQ
+    url: https://www.trekbikes.com/us/en_US/FAQ/madone-gen8/
+  bikeradar:
+    type: third-party
+    label: BikeRadar – Trek kills the Émonda with new all-rounder Madone (2024-06-27)
+    url: https://www.bikeradar.com/news/2025-trek-madone
+  bikeinsights:
+    type: third-party
+    label: Bike Insights – Madone SLR Gen 8 geometry (2024)
+    url: https://bikeinsights.com/bikes/5afb497d4cb7640014ce45e3-trek-bikes-madone?version=2024&build=slr-gen-8
+
+# Same for every variant below
+specs:
+  tire_clearance: { value: 32, source: trek_faq, note: Width as measured }
+  rotor_max_front: { value: 180, source: trek_faq, note: 160 mm also possible }
+  rotor_max_rear: { value: 160, source: trek_faq, note: 140 mm also possible }
+  bottom_bracket: { value: t47, source: bikeradar }
+  front_derailleur_mount:
+    value: braze-on-removable
+    source: trek_faq
+    note: SLR has no exit port for mechanical front derailleur housing
+  derailleur_hanger: { value: udh, source: trek_faq }
+  derailleur_hanger_part: n/a # UDH
+  seatpost_shape:
+    value: seat-mast
+    source: bikeradar
+    note: Reversible wedge assembly; XL has an extended seat mast
+  seatpost_diameter: n/a
+  seatpost_offset:
+    value: 0
+    source: trek_faq
+    note: All sizes ship with the short 0 mm offset post
+
+variants:
+  - material: carbon
+    years: [2024, 2025]
+    note: >-
+      SLR frames use OCLV 900 carbon and are electronic-only; SL frames use OCLV 500 and also
+      take mechanical groupsets. Geometry from the SLR. "Road Race" fit (formerly H1.5).
+
+# Table in madone-gen-8.geometry.csv. Bike Insights trail value (not mechanical trail).
+geometry_source: bikeinsights
