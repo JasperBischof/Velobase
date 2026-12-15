@@ -4,7 +4,7 @@
 # Data points and their order: src/data/fields.ts
 #
 # A separate aero frame, not part of the Orca. Model-year ranges as variants, like the Orca
-# models. No research yet: only axles, rear offset and brake mount are filled in (common standard, unchecked).
+# models. No research yet: only axles, rear offset, brake mount and chainline are filled in (common standard, unchecked).
 
 brand: Orbea
 series: Orca Aero
@@ -23,6 +23,9 @@ specs:
   rear_axle: { value: thru-12x142, source: velobase }
   rear_offset: { value: none, source: velobase }
   brake_mount: { value: flat-mount, source: velobase }
+  chainline:
+    by_drivetrain: { "Shimano 2×12": 44.5, "SRAM 2×12": 45 }
+    source: velobase
 
 variants:
   - material: carbon

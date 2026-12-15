@@ -48,7 +48,9 @@ specs:
   rotor_max_front: { value: 160, source: velobase }
   rotor_max_rear: { value: 160, source: velobase }
   bottom_bracket: { value: bsa-68, source: bikeradar }
-  chainline: { value: 45, source: specialized }
+  chainline:
+    by_drivetrain: { "Shimano 2×12": 44.5, "SRAM 2×12": 45 }
+    source: velobase
   front_derailleur_mount:
     value: braze-on-removable
     source: bikeradar

@@ -98,6 +98,11 @@ useHead({
                 <span v-if="'value' in entry" class="data">{{
                   formatValue(field, entry.value)
                 }}</span>
+                <span v-else-if="'by_drivetrain' in entry" class="data">
+                  <span v-for="(v, drivetrain) in entry.by_drivetrain" :key="drivetrain">
+                    {{ drivetrain }}: {{ formatValue(field, v) }}<br />
+                  </span>
+                </span>
                 <span v-else class="data">
                   <span v-for="size in sortSizes(Object.keys(entry.by_size))" :key="size">
                     {{ size }}: {{ formatValue(field, entry.by_size[size]!) }}<br />

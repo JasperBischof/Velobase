@@ -36,6 +36,9 @@ specs:
   rear_offset: { value: none, source: velobase }
   brake_mount: { value: flat-mount, source: velobase }
   bottom_bracket: { value: t47, source: bikeradar_emonda, note: Replaces BB90 }
+  chainline:
+    by_drivetrain: { "Shimano 2×12": 44.5, "SRAM 2×12": 45 }
+    source: velobase
   seatpost_shape:
     value: seat-mast
     source: bikeradar_emonda

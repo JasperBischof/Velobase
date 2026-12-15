@@ -35,6 +35,9 @@ specs:
     source: bikeradar_sl8
     note: >-
       Source says BSA threaded; width not stated (road BSA is 68 mm)
+  chainline:
+    by_drivetrain: { "Shimano 2×12": 44.5, "SRAM 2×12": 45 }
+    source: velobase
   seatpost_offset:
     value: 15
     source: bikeradar_sl8

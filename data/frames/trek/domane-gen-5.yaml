@@ -42,6 +42,9 @@ specs:
   rotor_max_front: { value: 180, source: trek_faq_gen5 }
   rotor_max_rear: { value: 160, source: trek_faq_gen5 }
   bottom_bracket: { value: t47, source: trek_faq_gen5 }
+  chainline:
+    by_drivetrain: { "Shimano 2×12": 44.5, "SRAM 2×12": 45 }
+    source: velobase
   front_derailleur_mount:
     value: braze-on-removable
     source: trek_faq_gen5

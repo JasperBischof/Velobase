@@ -31,6 +31,9 @@ sources:
 specs:
   rear_offset: { value: none, source: velobase }
   brake_mount: { value: flat-mount, source: velobase }
+  chainline:
+    by_drivetrain: { "Shimano 2×12": 44.5, "SRAM 2×12": 45 }
+    source: velobase
 
 variants:
   - level: CFR

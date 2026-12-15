@@ -15,7 +15,9 @@ export type SpecEntry =
   | "unknown"
   | "n/a"
   | { value: SpecValue; source: string; note?: string }
-  | { by_size: Record<string, SpecValue>; source: string; note?: string };
+  | { by_size: Record<string, SpecValue>; source: string; note?: string }
+  /** e.g. chainline: { "Shimano 2×12": 44.5, "SRAM 2×12": 45 }, shown in this order */
+  | { by_drivetrain: Record<string, SpecValue>; source: string; note?: string };
 
 export interface Source {
   type: "manufacturer" | "measured" | "community" | "third-party";

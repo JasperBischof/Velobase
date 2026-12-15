@@ -39,6 +39,9 @@ specs:
     source: gearandgrit_sl9
     note: >-
       Source says BSA threaded; width not stated (road BSA is 68 mm)
+  chainline:
+    by_drivetrain: { "Shimano 2×12": 44.5, "SRAM 2×12": 45 }
+    source: velobase
   derailleur_hanger: { value: udh, source: gearandgrit_sl9 }
   derailleur_hanger_part: n/a # UDH, no frame-specific part
   seatpost_shape: { value: d-shape, source: granfondo_sl9 }

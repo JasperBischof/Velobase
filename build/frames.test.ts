@@ -93,6 +93,18 @@ describe("frame files", () => {
     );
   });
 
+  test("values can depend on the drivetrain", () => {
+    const text = frame.replace(
+      "  seatpost_diameter: n/a",
+      '  seatpost_diameter: n/a\n  chainline:\n    by_drivetrain: { "Shimano 2×12": 44.5, "SRAM 2×12": 45 }\n    source: faq',
+    );
+    expect(variants(text)[0]!.specs.chainline).toEqual({
+      by_drivetrain: { "Shimano 2×12": 44.5, "SRAM 2×12": 45 },
+      source: "trek/madone-gen-8:faq",
+    });
+    expect(() => variants(text.replace("44.5", '"wide"'))).toThrow(/chainline/);
+  });
+
   test("rejects values outside the standard lists", () => {
     expect(() => variants(frame.replace("value: t47", "value: t48"))).toThrow(/bottom_bracket/);
   });

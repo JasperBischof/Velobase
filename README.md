@@ -47,6 +47,8 @@ data/frames/trek/madone-gen-8.geometry.csv   # geometry table, one row per size
 - `specs` at the top apply to every variant; a variant only lists what differs.
 - `geometry_source` names the source of the geometry table. A variant with its own geometry sets
   `geometry_source` and `geometry_table` (e.g. `endurace-cfr.geometry.csv`).
+- A value can also differ per frame size (`by_size: { "54": 0, "56": 15 }`) or per drivetrain
+  (`by_drivetrain: { "Shimano 2×12": 44.5, "SRAM 2×12": 45 }`).
 - Frames with the same `series` are grouped together on the site.
 
 The files are validated at build time against the schema in `src/data/schema.ts`; invalid

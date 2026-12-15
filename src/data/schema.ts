@@ -43,6 +43,8 @@ function specEntrySchema(kind: FieldKind) {
     z.literal("n/a"),
     z.object({ value, ...meta }).strict(),
     z.object({ by_size: z.record(z.string(), value), ...meta }).strict(),
+    // values that depend on the drivetrain, e.g. chainline for Shimano and SRAM
+    z.object({ by_drivetrain: z.record(z.string(), value), ...meta }).strict(),
   ]);
 }
 
