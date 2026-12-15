@@ -283,6 +283,17 @@ export const standards = {
       ],
     },
     {
+      id: "is52-28.6",
+      label: "IS52/28.6",
+      description:
+        'Integrated upper bearing in a 52 mm bore around a 1-1/8" steerer – the same bore as the lower bearing. Used on frames with cables routed through the headset: the larger bearing leaves room for the lines, a centering ring holds the steerer.',
+      dims: [
+        ["Frame bore", "52 mm"],
+        ["Bearing", "52 × 42 mm (e.g. Acros ICR), with centering ring"],
+        ["Steerer", "28.6 mm"],
+      ],
+    },
+    {
       id: "is52-40",
       label: "IS52/40",
       description:

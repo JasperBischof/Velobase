@@ -15,8 +15,7 @@ name: Izalco Max
 category: road
 note: >-
   Focus: "no difference" between the 8 and 9 series apart from the carbon layup; the forks are
-  identical. Exploded-view PDFs for both series (MY24/MY26) are linked on the product pages but
-  have not been read yet.
+  identical. The exploded views (MY24–MY26) of both series list the same frame parts.
 
 sources:
   focus_99:
@@ -27,6 +26,18 @@ sources:
     type: manufacturer
     label: Focus – Izalco Max 8.9 (specs, geometry and FAQ)
     url: https://www.focus-bikes.com/de_de/izalco-max-8-9
+  focus_explo_9:
+    type: manufacturer
+    label: Focus – Izalco Max 9 series exploded view, MY24–MY26 (PDF)
+    url: https://resource.pon.bike/asset/ff4fb4ab-17c5-4fdc-a1e2-34a8ac032c0f/FOCUS-Explo-IZALCO-MAX-9-series-MY24-MY26.pdf
+  focus_explo_8:
+    type: manufacturer
+    label: Focus – Izalco Max 8 series exploded view, MY24–MY26 (PDF)
+    url: https://resource.pon.bike/asset/c3ab1e11-4c48-4b22-9a53-163cee50dfd3/FOCUS-Explo-IZALCO-MAX-8-series-MY24-MY26.pdf
+  acros_icr:
+    type: third-party
+    label: Acros – IS52/IS52 bearing set for integrated cable routing (ICR), 56.52.920R1
+    url: https://acros-components.com/is52-is52-lagerset-integrierte-kabelfuehrung-icr/56.52.920r1
   velobase:
     type: community
     label: Velobase – common standard, not yet checked against a source
@@ -60,7 +71,21 @@ variants:
           Frame listed as 'flat mount 160/140 mm' (140 mm native); 160 mm rear rotors fitted on
           XL–XXL
       bottom_bracket: { value: bb86, source: focus_99, note: Shimano Pressfit Road BB86 fitted }
-      max_chainring: { value: 54, source: focus_99, note: Max combination 54/41 }
+      front_derailleur_mount: { value: braze-on-removable, source: focus_explo_9 }
+      max_chainring:
+        by_drivetrain: { "Shimano 2×": 54, "SRAM 2×": 50, "SRAM 1×": 50 }
+        source: focus_explo_9
+        note: "Combinations: Shimano 54/40, SRAM 50/37 (product page: 54/41)"
+      derailleur_hanger: { value: proprietary, source: focus_explo_9 }
+      derailleur_hanger_part:
+        value: 224002200 (Shimano direct mount hanger 224002100)
+        source: focus_explo_9
+      steerer: { value: tapered-1-1/8-1-1/2, source: acros_icr }
+      headset_upper:
+        value: is52-28.6
+        source: acros_icr
+        note: Bearing 42 × 52 × 7 mm with ICR centering ring; Acros lists it for the Focus Izalco
+      headset_lower: { value: is52-40, source: acros_icr, note: Bearing 40 × 52 × 7 mm }
       seatpost_shape: { value: d-shape, source: focus_99 }
       seatpost_model: { value: "FOCUS Aero Carbon, D-shape", source: focus_99 }
       seatpost_offset:
@@ -103,7 +128,21 @@ variants:
           Frame listed as 'flat mount 160/140 mm' (140 mm native); 160 mm rear rotors fitted on
           all sizes
       bottom_bracket: { value: bb86, source: focus_89, note: SRAM DUB86 (PF41) fitted }
-      max_chainring: { value: 54, source: focus_89, note: Max combination 54/41 }
+      front_derailleur_mount: { value: braze-on-removable, source: focus_explo_8 }
+      max_chainring:
+        by_drivetrain: { "Shimano 2×": 54, "SRAM 2×": 50, "SRAM 1×": 50 }
+        source: focus_explo_8
+        note: "Combinations: Shimano 54/40, SRAM 50/37 (product page: 54/41)"
+      derailleur_hanger: { value: proprietary, source: focus_explo_8 }
+      derailleur_hanger_part:
+        value: 224002200 (Shimano direct mount hanger 224002100)
+        source: focus_explo_8
+      steerer: { value: tapered-1-1/8-1-1/2, source: acros_icr }
+      headset_upper:
+        value: is52-28.6
+        source: acros_icr
+        note: Bearing 42 × 52 × 7 mm with ICR centering ring; Acros lists it for the Focus Izalco
+      headset_lower: { value: is52-40, source: acros_icr, note: Bearing 40 × 52 × 7 mm }
       seatpost_shape: { value: d-shape, source: focus_89 }
       seatpost_model: { value: "FOCUS Aero Carbon, D-shape", source: focus_89 }
       seatpost_offset:
