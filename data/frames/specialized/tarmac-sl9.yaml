@@ -23,7 +23,7 @@ sources:
     label: GRAN FONDO – S-Works Tarmac SL9 review (geometry table)
     url: https://granfondo-cycling.com/best-road-bike-review/specialized-s-works-tarmac-sl9
   velobase:
-    type: community
+    type: assumed
     label: Velobase – common standard, not yet checked against a source
 
 specs:

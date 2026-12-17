@@ -39,7 +39,7 @@ sources:
     label: Acros – IS52/IS52 bearing set for integrated cable routing (ICR), 56.52.920R1
     url: https://acros-components.com/is52-is52-lagerset-integrierte-kabelfuehrung-icr/56.52.920r1
   velobase:
-    type: community
+    type: assumed
     label: Velobase – common standard, not yet checked against a source
 
 specs:

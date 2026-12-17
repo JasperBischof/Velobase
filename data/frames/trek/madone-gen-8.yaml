@@ -24,7 +24,7 @@ sources:
     label: Bike Insights – Madone SLR Gen 8 geometry (2024)
     url: https://bikeinsights.com/bikes/5afb497d4cb7640014ce45e3-trek-bikes-madone?version=2024&build=slr-gen-8
   velobase:
-    type: community
+    type: assumed
     label: Velobase – common standard, not yet checked against a source
 
 # Same for every variant below

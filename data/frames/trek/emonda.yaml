@@ -22,7 +22,7 @@ sources:
     label: Cyclingnews – New Trek Emonda gets the aero treatment (2020-06-18)
     url: https://www.cyclingnews.com/news/new-trek-emonda-2021/
   velobase:
-    type: community
+    type: assumed
     label: Velobase – common standard, not yet checked against a source
 
 specs:

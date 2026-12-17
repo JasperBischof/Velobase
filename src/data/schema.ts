@@ -50,7 +50,7 @@ function specEntrySchema(kind: FieldKind) {
 
 const sourceSchema = z
   .object({
-    type: z.enum(["manufacturer", "measured", "community", "third-party"]),
+    type: z.enum(["manufacturer", "measured", "community", "third-party", "assumed"]),
     label: z.string(),
     url: z.url().optional(),
   })

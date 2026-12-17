@@ -44,6 +44,7 @@ export const sourceTypeLabel: Record<string, string> = {
   measured: "Measured",
   community: "Community",
   "third-party": "Third party",
+  assumed: "Unchecked",
 };
 
 export function formatYears(years: number[]): string {

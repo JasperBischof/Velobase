@@ -14,7 +14,7 @@ category: road
 
 sources:
   velobase:
-    type: community
+    type: assumed
     label: Velobase – common standard, not yet checked against a source
 
 specs:

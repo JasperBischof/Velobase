@@ -26,7 +26,7 @@ sources:
     label: Cyclist – New Trek Domane drops IsoSpeed (2026-08-13)
     url: https://www.cyclist.co.uk/news/trek-domane-2026
   velobase:
-    type: community
+    type: assumed
     label: Velobase – common standard, not yet checked against a source
 
 specs:

@@ -23,7 +23,7 @@ sources:
     label: Bike Insights – Madone SLR 9 Gen 7 geometry (2023)
     url: https://bikeinsights.com/bikes/5afb497d4cb7640014ce45e3-trek-bikes-madone?version=2023
   velobase:
-    type: community
+    type: assumed
     label: Velobase – common standard, not yet checked against a source
 
 # Same for every variant below

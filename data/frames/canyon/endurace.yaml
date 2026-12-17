@@ -36,7 +36,7 @@ sources:
     label: Canyon – Endurace AllRoad (size M specs)
     url: https://www.canyon.com/en-de/road-bikes/endurance-bikes/endurace/allroad/endurace-allroad/4477.html
   velobase:
-    type: community
+    type: assumed
     label: Velobase – common standard, not yet checked against a source
 
 specs:

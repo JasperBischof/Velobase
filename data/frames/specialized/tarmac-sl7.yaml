@@ -26,7 +26,7 @@ sources:
     label: Bike Insights – Tarmac SL7 Frameset geometry (from specialized.com)
     url: https://bikeinsights.com/bike-geometries/5f207b42a38eb600178e63a0-2021-specialized-bicycles-tarmac-sl7-frameset-56
   velobase:
-    type: community
+    type: assumed
     label: Velobase – common standard, not yet checked against a source
 
 specs:

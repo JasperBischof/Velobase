@@ -20,7 +20,7 @@ export type SpecEntry =
   | { by_drivetrain: Record<string, SpecValue>; source: string; note?: string };
 
 export interface Source {
-  type: "manufacturer" | "measured" | "community" | "third-party";
+  type: "manufacturer" | "measured" | "community" | "third-party" | "assumed";
   label: string;
   url?: string;
 }
